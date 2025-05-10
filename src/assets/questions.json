@@ -1,0 +1,73 @@
+[
+    {
+      "question": "Cine a compus Simfonia a 9-a, cunoscută și ca 'Oda Bucuriei'?",
+      "options": ["Mozart", "Bach", "Beethoven", "Tchaikovsky"],
+      "correct": "Beethoven",
+      "category": "Muzică Clasică",
+      "difficulty": "Ușor"
+    },
+    {
+      "question": "Care compozitor este cunoscut pentru 'Anotimpurile'?",
+      "options": ["Vivaldi", "Haydn", "Schubert", "Chopin"],
+      "correct": "Vivaldi",
+      "category": "Muzică Clasică",
+      "difficulty": "Ușor"
+    },
+    {
+      "question": "Cine a scris opera 'Don Giovanni'?",
+      "options": ["Mozart", "Verdi", "Puccini", "Rossini"],
+      "correct": "Mozart",
+      "category": "Muzică Clasică",
+      "difficulty": "Mediu"
+    },
+    {
+      "question": "În ce perioadă a trăit Johann Sebastian Bach?",
+      "options": ["Baroc", "Clasicism", "Romantism", "Modernism"],
+      "correct": "Baroc",
+      "category": "Muzică Clasică",
+      "difficulty": "Mediu"
+    },
+    {
+      "question": "Ce instrument este considerat 'regele instrumentelor'?",
+      "options": ["Pian", "Vioară", "Orgă", "Harpa"],
+      "correct": "Orgă",
+      "category": "Muzică Clasică",
+      "difficulty": "Ușor"
+    },
+    {
+      "question": "Cine a compus 'Lacul Lebedelor'?",
+      "options": ["Mozart", "Tchaikovsky", "Beethoven", "Debussy"],
+      "correct": "Tchaikovsky",
+      "category": "Muzică Clasică",
+      "difficulty": "Ușor"
+    },
+    {
+      "question": "Care compozitor a rămas surd în ultimii ani de viață, dar a continuat să compună?",
+      "options": ["Beethoven", "Chopin", "Liszt", "Schumann"],
+      "correct": "Beethoven",
+      "category": "Muzică Clasică",
+      "difficulty": "Mediu"
+    },
+    {
+      "question": "Ce naționalitate avea compozitorul Frédéric Chopin?",
+      "options": ["Austriac", "Italian", "Polonez", "German"],
+      "correct": "Polonez",
+      "category": "Muzică Clasică",
+      "difficulty": "Ușor"
+    },
+    {
+      "question": "Ce lucrare a lui Orff este cunoscută pentru 'O Fortuna'?",
+      "options": ["Carmina Burana", "Stabat Mater", "Requiem", "Messiah"],
+      "correct": "Carmina Burana",
+      "category": "Muzică Clasică",
+      "difficulty": "Greu"
+    },
+    {
+      "question": "Cine este considerat părintele operei italiene?",
+      "options": ["Verdi", "Monteverdi", "Puccini", "Rossini"],
+      "correct": "Monteverdi",
+      "category": "Muzică Clasică",
+      "difficulty": "Greu"
+    }
+  ]
+  
