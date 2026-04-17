@@ -7,7 +7,7 @@ import difficultyData from "../../data/difficulty.json"
 
 
 export default function StartPage(){
-    const {dispatch} = useQuiz()
+    const {state, dispatch} = useQuiz()
 
     const [formState, setFormState] = useState({
         name: "",
@@ -71,6 +71,18 @@ export default function StartPage(){
                     Începe Quiz-ul
                 </button>
             </form>
+            {state.history.length > 0 && (
+      <div className="history-section">
+        <h3>Istoric Jocuri</h3>
+        <ul>
+          {state.history.slice(0, 5).map(game => (
+            <li key={game.id}>
+               {game.userName}| {game.date} - {game.category}: <strong>{game.score}/{game.totalQuestions}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
         </section>
     )
 }

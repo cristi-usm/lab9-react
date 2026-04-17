@@ -31,6 +31,7 @@ export default function QuizPage() {
       dispatch({
         type: "ANSWER_QUESTION",
         payload: {
+          questionId: currentQuestion.id,
           answer: option,
           correctAnswer: currentQuestion.correctAnswer,
           category: currentQuestion.category,
@@ -39,7 +40,7 @@ export default function QuizPage() {
       setShowFeedback(false);
       setSelectedOption(null);
       resetTimer(state.settings.timeLimit); 
-    }, 2000);
+    }, 1000);
   }
 
   if (!currentQuestion) return <div>Se încarcă...</div>;

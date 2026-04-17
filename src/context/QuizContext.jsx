@@ -1,4 +1,4 @@
-import { createContext, useReducer } from "react"
+import { createContext, useReducer, useEffect } from "react"
 import questionsData from "../data/questions.json";
 
 export const QuizContext = createContext()
@@ -16,7 +16,8 @@ const initalState = {
         category: "Toate",
         difficulty: "Toate",
         timeLimit: 30
-    }
+    },
+    history: JSON.parse(localStorage.getItem("quiz_history")) || []
 }
 
 function reducer (state, action){
@@ -64,7 +65,12 @@ function reducer (state, action){
                 currentQuestionIndex: state.currentQuestionIndex + 1
             }
         }
-        case "RESET": return initalState
+        case "RESET": return {...initalState, history: JSON.parse(localStorage.getItem("quiz_history")) || [] }
+        case "UPDATE_HISTORY":
+            return {
+                ...state,
+                history: action.payload
+            };
         default: throw new Error("Actiune necusnoscuta")
     }
 }
@@ -72,6 +78,27 @@ function reducer (state, action){
 
 export function QuizProvider({children}){
     const [state, dispatch] = useReducer(reducer, initalState)
+
+    useEffect(() => {
+    if (state.status === "finished") {
+      const sessionData = {
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        userName: state.userName,
+        score: state.score,
+        totalQuestions: state.questions.length,
+        category: state.settings.category
+      };
+
+      const existingHistory = JSON.parse(localStorage.getItem("quiz_history")) || [];
+      const updatedHistory = [sessionData, ...existingHistory];
+
+      localStorage.setItem("quiz_history", JSON.stringify(updatedHistory));
+      
+      dispatch({ type: "UPDATE_HISTORY", payload: updatedHistory });
+    }
+  }, [state.status, state.questions.length, state.score, state.settings.category, state.userName]);
+
 
     return(
         <QuizContext.Provider value = {{state, dispatch}}>
