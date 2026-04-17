@@ -36,6 +36,7 @@ function reducer (state, action){
         return {
             ...initalState,
             status: "active",
+            userName: name,
             questions: shuffled,
             settings:{
                 ...state.settings, category, timeLimit: Number(timeLimit)

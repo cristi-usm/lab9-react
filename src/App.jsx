@@ -11,6 +11,7 @@ function App() {
   return (
     <>
       <div className="app-container">
+        <p>merge</p>
         {state.status === "idle" && <StartPage />}
         {state.status === "active" && <QuizPage />}
         {state.status === "finished" && <ResultsPage />}
