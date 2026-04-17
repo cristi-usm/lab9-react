@@ -1,6 +1,6 @@
 
 import './App.css'
-import { useQuiz } from './context/QuizContext'
+import { useQuiz } from "./hooks/useQuiz"
 import QuizPage from './pages/QuizPage/QuizPage'
 import ResultsPage from './pages/ResultsPage/ResultsPage'
 import StartPage from './pages/StartPage/StartPage'

@@ -1,7 +1,7 @@
-import { createContext, useContext, useReducer } from "react"
+import { createContext, useReducer } from "react"
 import questionsData from "../data/questions.json";
 
-const QuizContext = createContext()
+export const QuizContext = createContext()
 
 const initalState = {
     status: "idle", //idle - pagina start, active - rezolvarea testuluiu, finished - pagina cu score
@@ -22,27 +22,33 @@ const initalState = {
 function reducer (state, action){
     switch(action.type){
         case "START_QUIZ": {
-            const {name, category, limit, timeLimit } = action.payload 
+    const { name, category, difficulty, timeLimit } = action.payload;
 
-            let filteredQuestions = questionsData.questions
-            if(category !== "Toate"){
-                filteredQuestions = filteredQuestions.filter((q)=> q.category === category)
-            }
+    let filteredQuestions = questionsData.questions;
 
-            const shuffled = [...filteredQuestions]
-        .sort(() => Math.random() - 0.5)
-        .slice(0, limit === "Toate" ? filteredQuestions.length : parseInt(limit));
+    if (category !== "Toate") {
+        filteredQuestions = filteredQuestions.filter((q) => q.category === category);
+    }
 
-        return {
-            ...initalState,
-            status: "active",
-            userName: name,
-            questions: shuffled,
-            settings:{
-                ...state.settings, category, timeLimit: Number(timeLimit)
-            }
+    if (difficulty !== "Toate") {
+        filteredQuestions = filteredQuestions.filter((q) => q.difficulty === difficulty);
+    }
+
+    const shuffled = [...filteredQuestions].sort(() => Math.random() - 0.5);
+
+    return {
+        ...initalState, 
+        status: "active",
+        userName: name,
+        questions: shuffled,
+        settings: {
+            ...state.settings,
+            category,
+            difficulty, 
+            timeLimit: Number(timeLimit)
         }
-        }
+    };
+}
 
         case "ANSWER_QUESTION": {
             const isCorrect = action.payload.answer == action.payload.correctAnswer 
@@ -74,4 +80,3 @@ export function QuizProvider({children}){
     )
 }
 
-export const useQuiz = () => useContext(QuizContext)

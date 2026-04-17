@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useQuiz } from "../../context/QuizContext"
+import { useQuiz } from "../../hooks/useQuiz"
 import timeData from "../../data/time.json"
 import categoryData from "../../data/category.json"
 import difficultyData from "../../data/difficulty.json"
@@ -30,7 +30,6 @@ export default function StartPage(){
             }
         })
 
-        /// preluarea tutoro datelor si transmiterea in reducer
     }
 
     return(
@@ -61,7 +60,7 @@ export default function StartPage(){
                 </div>
                 <div className="form_group">
                     <label htmlFor="time">timp limita per intrebare:</label>
-                    <select name="" id="time">
+                    <select name="" id="time" value={formState.timeLimit} onChange={(e)=>setFormState({...formState, timeLimit: e.target.value})}>
                         <option value={formState.timeLimit}>{formState.timeLimit}</option>
                         {timeData.map((t)=>(
                             <option key={t.id} value={t.sec}>{t.sec}</option>
