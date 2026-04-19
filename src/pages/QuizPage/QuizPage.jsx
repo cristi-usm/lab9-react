@@ -71,13 +71,33 @@ const QuizPage = memo(function QuizPage() {
 
   return (
     <div className="quiz-container container py-4">
-      <header className="quiz-header d-flex justify-content-between align-items-center mb-4">
-        <div className={`timer-display badge p-3 fs-5 ${timeLeft <= 5 ? "bg-danger animate-pulse" : "bg-primary"}`}>
-          ⏱️ Timp rămas: {timeLeft}s
+      <header className="quiz-header d-flex justify-content-between align-items-start mb-4">
+        <div className="d-flex flex-column gap-2">
+          <div className={`badge p-3 fs-6 shadow-sm ${state.settings.timeLimit > 0 && timeLeft <= 5 ? "bg-danger animate-pulse" : "bg-primary"}`}>
+            ⏱️ {state.settings.timeLimit === 0 ? "Fără limită" : `Timp: ${timeLeft}s`}
+          </div>
+          
+            <div className="badge p-3 fs-6 bg-warning text-dark shadow-sm d-flex align-items-center gap-2 border border-white">
+              🔥 Streak: <span className="fw-bold fs-5">{state.streak}</span>
+                Max Streak: <span className="fw-bold fs-5">{state.maxStreak}</span>
+            </div>
+        
         </div>
         
-        <div className="progress-text fw-bold fs-5 text-uppercase">
-          Întrebarea {state.currentQuestionIndex + 1} / {state.questions.length}
+        <div className="text-end">
+          <div className="progress-text fw-bold fs-6 text-uppercase mb-2">
+            Întrebarea {state.currentQuestionIndex + 1} / {state.questions.length}
+          </div>
+          <button 
+            className="btn btn-outline-danger btn-sm fw-bold shadow-sm"
+            onClick={() => {
+              if(window.confirm("Ești sigur că vrei să abandonezi testul? Scorul nu va fi salvat.")) {
+                dispatch({ type: "RESET" });
+              }
+            }}
+          >
+            ✖ Abandonează
+          </button>
         </div>
       </header>
 

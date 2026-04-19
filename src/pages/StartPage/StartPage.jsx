@@ -18,9 +18,7 @@ const StartPage = memo(function StartPage() {
         timeLimit: 30
     });
 
-    const categories = useMemo(() => categoryData, []);
-    const difficulties = useMemo(() => difficultyData, []);
-    const times = useMemo(() => timeData, []);
+;
 
     const handleSubmit = useCallback((e) => {
         e.preventDefault();
@@ -75,7 +73,7 @@ const StartPage = memo(function StartPage() {
                             onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))}
                         >
                             <option value={formState.category}>{formState.category}</option>
-                            {categories.map((c) => (
+                            {categoryData.map((c) => (
                                 <option key={c.id} value={c.category}>{c.category}</option>
                             ))}
                         </select>
@@ -90,7 +88,7 @@ const StartPage = memo(function StartPage() {
                             onChange={(e) => setFormState(prev => ({ ...prev, difficulty: e.target.value }))}
                         >
                             <option value={formState.difficulty}>{formState.difficulty}</option>
-                            {difficulties.map((d) => (
+                            {difficultyData.map((d) => (
                                 <option key={d.id} value={d.difficulty}>{d.difficulty}</option>
                             ))}
                         </select>
@@ -102,11 +100,12 @@ const StartPage = memo(function StartPage() {
                             id="time" 
                             className={`form-select ${isDarkMode ? 'bg-dark text-white border-secondary' : ''}`}
                             value={formState.timeLimit} 
-                            onChange={(e) => setFormState(prev => ({ ...prev, timeLimit: e.target.value }))}
+                            onChange={(e) => setFormState(prev => ({ ...prev, timeLimit: Number(e.target.value) }))}
                         >
-                            <option value={formState.timeLimit}>{formState.timeLimit}</option>
-                            {times.map((t) => (
-                                <option key={t.id} value={t.sec}>{t.sec}</option>
+                            {timeData.map((t) => (
+                                <option key={t.id} value={t.value !== undefined ? t.value : t.sec}>
+                                    {t.sec === "Fără limită" ? t.sec : `${t.sec} secunde`}
+                                </option>
                             ))}
                         </select>
                     </div>

@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 
 export function useTimer(initialTime, onTimeUp, isActive) {
-    const [timeLeft, setTimeLeft] = useState(Number(initialTime) || 30);
+    const [timeLeft, setTimeLeft] = useState(Number(initialTime));
 
     useEffect(() => {
         setTimeLeft(Number(initialTime));
     }, [initialTime]);
 
     useEffect(() => {
-        if (!isActive || initialTime === 0) return;
+        if (!isActive || Number(initialTime) === 0) return;
 
         if (timeLeft <= 0) {
             if (onTimeUp) onTimeUp();

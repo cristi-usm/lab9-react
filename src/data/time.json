@@ -4,5 +4,5 @@
     {"id": 3, "sec": 15},
     {"id": 4, "sec": 20},
     {"id": 5, "sec": 25},
-    {"id": 6, "sec": 30}    
+    {"id": 6, "sec": "Fara limite", "value":0}    
 ]

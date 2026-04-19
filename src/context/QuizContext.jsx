@@ -2,7 +2,16 @@ import { useReducer, useEffect, useMemo, memo } from "react";
 import questionsData from "../data/questions.json";
 import { QuizContext } from "./CreateQuizContext";
 
-const initalState = {
+const getSavedState = () => {
+    const saved = localStorage.getItem("quiz_state");
+    try {
+        return saved ? JSON.parse(saved) : null;
+    } catch (e) {
+        return e;
+    }
+};
+
+const initialState = {
     status: "idle",
     questions: [],
     currentQuestionIndex: 0,
@@ -36,11 +45,11 @@ function reducer(state, action) {
             const shuffled = [...filteredQuestions].sort(() => Math.random() - 0.5);
 
             return {
-                ...initalState,
+                ...initialState,
                 status: "active",
                 userName: name,
                 questions: shuffled,
-                history: state.history,
+                history: state.history, // Păstrăm istoricul actual
                 settings: {
                     category,
                     difficulty,
@@ -65,8 +74,9 @@ function reducer(state, action) {
         }
 
         case "RESET":
+            localStorage.removeItem("quiz_state");
             return { 
-                ...initalState, 
+                ...initialState, 
                 history: JSON.parse(localStorage.getItem("quiz_history")) || [] 
             };
 
@@ -77,15 +87,23 @@ function reducer(state, action) {
             };
 
         default:
-            throw new Error("Actiune necusnoscuta");
+            throw new Error("Actiune necunoscuta");
     }
 }
 
 export const QuizProvider = memo(function QuizProvider({ children }) {
-    const [state, dispatch] = useReducer(reducer, initalState);
+    const [state, dispatch] = useReducer(reducer, getSavedState() || initialState);
 
     useEffect(() => {
-        if (state.status === "finished") {
+        if (state.status === "active") {
+            localStorage.setItem("quiz_state", JSON.stringify(state));
+        } else if (state.status === "finished") {
+            localStorage.removeItem("quiz_state");
+        }
+    }, [state]);
+
+    useEffect(() => {
+        if (state.status === "finished" && state.questions && state.questions.length > 0) {
             const sessionData = {
                 id: Date.now(),
                 date: new Date().toLocaleString(),
@@ -102,7 +120,7 @@ export const QuizProvider = memo(function QuizProvider({ children }) {
             localStorage.setItem("quiz_history", JSON.stringify(updatedHistory));
             dispatch({ type: "UPDATE_HISTORY", payload: updatedHistory });
         }
-    }, [state.status, state.questions.length, state.score, state.settings.category, state.userName, state.maxStreak]);
+    }, [state.status, state.questions, state.score, state.settings.category, state.userName, state.maxStreak]);
 
     const contextValue = useMemo(() => ({
         state,
