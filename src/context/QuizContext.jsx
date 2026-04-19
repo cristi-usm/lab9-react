@@ -91,6 +91,7 @@ export const QuizProvider = memo(function QuizProvider({ children }) {
                 date: new Date().toLocaleString(),
                 userName: state.userName,
                 score: state.score,
+                maxStreak: state.maxStreak,
                 totalQuestions: state.questions.length,
                 category: state.settings.category
             };
@@ -101,7 +102,7 @@ export const QuizProvider = memo(function QuizProvider({ children }) {
             localStorage.setItem("quiz_history", JSON.stringify(updatedHistory));
             dispatch({ type: "UPDATE_HISTORY", payload: updatedHistory });
         }
-    }, [state.status, state.questions.length, state.score, state.settings.category, state.userName]);
+    }, [state.status, state.questions.length, state.score, state.settings.category, state.userName, state.maxStreak]);
 
     const contextValue = useMemo(() => ({
         state,

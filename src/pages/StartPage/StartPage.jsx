@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo, memo } from "react";
 import { useQuiz } from "../../hooks/useQuiz";
+import { useTheme } from "../../hooks/useTheme"; // Adăugat pentru consistență cu contextul global
 import timeData from "../../data/time.json";
 import categoryData from "../../data/category.json";
 import difficultyData from "../../data/difficulty.json";
@@ -7,6 +8,7 @@ import { HistorySection } from "../../components/HistorySection";
 
 const StartPage = memo(function StartPage() {
     const { dispatch } = useQuiz();
+    const { isDarkMode } = useTheme(); // Consumăm tema pentru stilizare card
     const [error, setError] = useState("");
 
     const [formState, setFormState] = useState({
@@ -42,28 +44,33 @@ const StartPage = memo(function StartPage() {
 
     return (
         <section className="start-page container py-5">
-            <div className={`card shadow-lg p-4 mx-auto`} style={{ maxWidth: "600px" }}>
+            <div className={`card shadow-lg p-4 mx-auto ${isDarkMode ? 'bg-dark text-white border-secondary' : ''}`} style={{ maxWidth: "600px" }}>
                 <h1 className="text-center mb-4 text-primary fw-bold display-5">Quiz Challenge!</h1>
                 
-                <form action="" onSubmit={handleSubmit}>
+                <form action="" onSubmit={handleSubmit} noValidate>
                     <div className="form-group mb-3">
                         <label htmlFor="username" className="form-label fw-bold">Numele tau:</label>
                         <input 
                             type="text" 
                             id="username" 
-                            className={`form-control`}
+                            /* FIX: Adăugăm clasa 'is-invalid' când avem eroare pentru ca Bootstrap să afișeze feedback-ul */
+                            className={`form-control ${error ? "is-invalid" : ""} ${isDarkMode ? 'bg-dark text-white border-secondary' : ''}`}
                             value={formState.name} 
-                            onChange={(e) => setFormState(prev => ({ ...prev, name: e.target.value }))} 
+                            onChange={(e) => {
+                                setFormState(prev => ({ ...prev, name: e.target.value }));
+                                if (error) setError(""); // Curățăm eroarea în timp ce scrie
+                            }} 
                             required 
                         />
-                        {error && <div className="invalid-feedback">{error}</div>}
+                        {/* FIX: Mesajul va fi vizibil acum deoarece input-ul are clasa is-invalid */}
+                        {error && <div className="invalid-feedback fw-bold">{error}</div>}
                     </div>
 
                     <div className="form-group mb-3">
                         <label htmlFor="category" className="form-label fw-bold">Alege categoriile:</label>
                         <select 
                             id="category" 
-                            className={`form-select`}
+                            className={`form-select ${isDarkMode ? 'bg-dark text-white border-secondary' : ''}`}
                             value={formState.category} 
                             onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))}
                         >
@@ -78,7 +85,7 @@ const StartPage = memo(function StartPage() {
                         <label htmlFor="difficulty" className="form-label fw-bold">Alege dificultatea:</label>
                         <select 
                             id="difficulty" 
-                            className={`form-select`}
+                            className={`form-select ${isDarkMode ? 'bg-dark text-white border-secondary' : ''}`}
                             value={formState.difficulty} 
                             onChange={(e) => setFormState(prev => ({ ...prev, difficulty: e.target.value }))}
                         >
@@ -93,7 +100,7 @@ const StartPage = memo(function StartPage() {
                         <label htmlFor="time" className="form-label fw-bold">Timp limita per intrebare:</label>
                         <select 
                             id="time" 
-                            className={`form-select`}
+                            className={`form-select ${isDarkMode ? 'bg-dark text-white border-secondary' : ''}`}
                             value={formState.timeLimit} 
                             onChange={(e) => setFormState(prev => ({ ...prev, timeLimit: e.target.value }))}
                         >
@@ -110,7 +117,7 @@ const StartPage = memo(function StartPage() {
                 </form>
             </div>
 
-            <div className="mt-5 card shadow-sm p-3">
+            <div className={`mt-5 card shadow-sm p-3 ${isDarkMode ? 'bg-dark border-secondary' : ''}`}>
                 <HistorySection />
             </div>
         </section>

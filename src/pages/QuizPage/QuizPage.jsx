@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo, memo } from "react";
 import { useQuiz } from "../../hooks/useQuiz";
 import { useTimer } from "../../hooks/useTimer";
 import { useTheme } from "../../hooks/useTheme";
+import { QuizOption } from "../../components/QuizOption";
 
 const QuizPage = memo(function QuizPage() {
   const { state, dispatch } = useQuiz();
@@ -12,6 +13,11 @@ const QuizPage = memo(function QuizPage() {
   const currentQuestion = useMemo(() => {
     return state.questions[state.currentQuestionIndex];
   }, [state.questions, state.currentQuestionIndex]);
+
+  const shuffledOptions = useMemo(() => {
+    if (!currentQuestion) return [];
+    return [...currentQuestion.options].sort(() => Math.random() - 0.5);
+  }, [currentQuestion]);
 
   const handleAnswer = useCallback((option) => {
     if (showFeedback) return;
@@ -70,50 +76,40 @@ const QuizPage = memo(function QuizPage() {
           ⏱️ Timp rămas: {timeLeft}s
         </div>
         
-        <div className="progress-text fw-bold fs-5">
-          Întrebarea {state.currentQuestionIndex + 1} din {state.questions.length}
+        <div className="progress-text fw-bold fs-5 text-uppercase">
+          Întrebarea {state.currentQuestionIndex + 1} / {state.questions.length}
         </div>
       </header>
 
-      <div className="progress mb-4" style={{ height: "10px" }}>
+      <div className="progress mb-4" style={{ height: "12px" }}>
         <div 
-          className="progress-bar progress-bar-striped progress-bar-animated" 
+          className="progress-bar progress-bar-striped progress-bar-animated bg-info" 
           role="progressbar" 
           style={{ width: `${progressPercentage}%` }}
         ></div>
       </div>
 
-      <main className={`quiz-main card shadow-lg p-4 ${isDarkMode ? "bg-dark text-white border-secondary" : "bg-white"}`}>
-        <div className="timer-bar-container bg-light rounded mb-4" style={{ height: "8px", overflow: "hidden" }}>
+      <main className={`quiz-main card shadow-lg p-4 border-0 ${isDarkMode ? "bg-dark text-white border-secondary" : "bg-white"}`}>
+        <div className="timer-bar-container bg-light rounded mb-5 shadow-sm" style={{ height: "10px", overflow: "hidden" }}>
             <div 
                 className={`timer-bar h-100 transition-all ${timeLeft <= 5 ? "bg-danger" : "bg-success"}`}
                 style={{ width: `${timerBarWidth}%`, transition: "width 1s linear" }}
             ></div>
         </div>
 
-        <h2 className="question-text text-center mb-5 fw-bold">{currentQuestion.question}</h2>
+        <h2 className="question-text text-center mb-5 fw-bold px-3">{currentQuestion.question}</h2>
         
-        <div className="options-grid row g-3">
-          {currentQuestion.options.map((option) => {
-            let buttonStyle = "btn-outline-primary";
-            if (showFeedback) {
-              if (option === currentQuestion.correctAnswer) buttonStyle = "btn-success";
-              else if (option === selectedOption) buttonStyle = "btn-danger";
-              else buttonStyle = "btn-outline-secondary opacity-50";
-            }
-
-            return (
-              <div key={option} className="col-md-6">
-                <button
-                  onClick={() => handleAnswer(option)}
-                  className={`option-btn btn btn-lg w-100 py-3 fw-semibold shadow-sm transition-all ${buttonStyle}`}
-                  disabled={showFeedback}
-                >
-                  {option}
-                </button>
-              </div>
-            );
-          })}
+        <div className="options-grid row g-4">
+          {shuffledOptions.map((option) => (
+            <QuizOption 
+              key={option}
+              option={option}
+              handleAnswer={handleAnswer}
+              showFeedback={showFeedback}
+              isCorrect={option === currentQuestion.correctAnswer}
+              isSelected={option === selectedOption}
+            />
+          ))}
         </div>
       </main>
     </div>

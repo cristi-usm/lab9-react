@@ -11,7 +11,7 @@ export const HistorySection = memo(function HistorySection() {
     }, [state.history]);
 
     return (
-        <div className={`history-section mt-4 p-4 rounded shadow-sm ${isDarkMode ? "bg-dark text-white border border-secondary" : "bg-light text-dark"}`}>
+        <div className={`history-section mt-4 p-9 rounded shadow-sm ${isDarkMode ? "bg-dark text-white border border-secondary" : "bg-light text-dark"}`}>
             <h3 className="h5 mb-4 border-bottom pb-2 fw-bold text-primary">Istoric Jocuri</h3>
             
             {recentHistory.length > 0 ? (
@@ -22,7 +22,8 @@ export const HistorySection = memo(function HistorySection() {
                                 <th>Utilizator</th>
                                 <th>Dată</th>
                                 <th>Categorie</th>
-                                <th className="text-end">Scor</th>
+                                <th >Scor</th>
+                                <th className="text-end">Max Streak</th>
                             </tr>
                         </thead>
                         <tbody className="align-middle">
@@ -35,6 +36,9 @@ export const HistorySection = memo(function HistorySection() {
                                     </td>
                                     <td className="text-end fw-bold text-success">
                                         {game.score} / {game.totalQuestions}
+                                    </td>
+                                    <td className="text-end fw-bold text-success">
+                                        {game.maxStreak}
                                     </td>
                                 </tr>
                             ))}
