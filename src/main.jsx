@@ -3,11 +3,15 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { QuizProvider } from './context/QuizContext.jsx'
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { ThemeProvider } from './context/ThemeContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <QuizProvider>
-      <App />
-    </QuizProvider>
+    <ThemeProvider>
+      <QuizProvider>
+        <App />
+      </QuizProvider>
+    </ThemeProvider>
   </StrictMode>,
 )

@@ -1,24 +1,33 @@
-import { useState } from "react"
-import { useQuiz } from "../../hooks/useQuiz"
-import timeData from "../../data/time.json"
-import categoryData from "../../data/category.json"
-import difficultyData from "../../data/difficulty.json"
+import { useState, useCallback, useMemo, memo } from "react";
+import { useQuiz } from "../../hooks/useQuiz";
+import timeData from "../../data/time.json";
+import categoryData from "../../data/category.json";
+import difficultyData from "../../data/difficulty.json";
+import { HistorySection } from "../../components/HistorySection";
 
-
-
-export default function StartPage(){
-    const {state, dispatch} = useQuiz()
+const StartPage = memo(function StartPage() {
+    const { dispatch } = useQuiz();
+    const [error, setError] = useState("");
 
     const [formState, setFormState] = useState({
         name: "",
         category: "Toate",
         difficulty: "Toate",
         timeLimit: 30
-    })
+    });
 
-    function handleSubmit(){
+    const categories = useMemo(() => categoryData, []);
+    const difficulties = useMemo(() => difficultyData, []);
+    const times = useMemo(() => timeData, []);
 
-        if(formState.name.trim().length === 0) return
+    const handleSubmit = useCallback((e) => {
+        e.preventDefault();
+
+        if (formState.name.trim().length < 3) {
+            setError("Numele trebuie sa aiba cel putin 3 caractere!");
+            return;
+        }
+        setError("");
 
         dispatch({
             type: "START_QUIZ",
@@ -28,61 +37,84 @@ export default function StartPage(){
                 difficulty: formState.difficulty,
                 timeLimit: formState.timeLimit
             }
-        })
+        });
+    }, [dispatch, formState]);
 
-    }
+    return (
+        <section className="start-page container py-5">
+            <div className={`card shadow-lg p-4 mx-auto`} style={{ maxWidth: "600px" }}>
+                <h1 className="text-center mb-4 text-primary fw-bold display-5">Quiz Challenge!</h1>
+                
+                <form action="" onSubmit={handleSubmit}>
+                    <div className="form-group mb-3">
+                        <label htmlFor="username" className="form-label fw-bold">Numele tau:</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            className={`form-control`}
+                            value={formState.name} 
+                            onChange={(e) => setFormState(prev => ({ ...prev, name: e.target.value }))} 
+                            required 
+                        />
+                        {error && <div className="invalid-feedback">{error}</div>}
+                    </div>
 
-    return(
-        <section className="start-page">
-            <h1>Quiz Challenge!</h1>
-            <form action="" onSubmit={()=>handleSubmit()}>
-                <div className="form-group">
-                    <label htmlFor="username">Numele tau:</label>
-                    <input type="text" id="username" value={formState.name} onChange={(e)=>setFormState({...formState, name: e.target.value})} required />
-                </div>
-                <div className="form-group">
-                    <label htmlFor="category">Alege categoriile:</label>
-                    <select name="" id="category" value={formState.category} onChange={(e)=>setFormState({...formState, category: e.target.value})}>
-                        <option value={formState.category}>{formState.category}</option>
-                        {categoryData.map((c)=>(
-                            <option key={c.id} value={c.category}>{c.category}</option>
-                        ))}
-                    </select>
-                </div>
-                <div className="form-group">
-                    <label htmlFor="difficulty">Alege dificultatea:</label>
-                    <select name="" id="difficulty" value={formState.difficulty} onChange={(e)=>setFormState({...formState, difficulty: e.target.value})}>
-                        <option value={formState.difficulty}>{formState.difficulty}</option>
-                        {difficultyData.map((d)=>(
-                            <option key={d.id} value={d.difficulty}>{d.difficulty}</option>
-                        ))}
-                    </select>
-                </div>
-                <div className="form_group">
-                    <label htmlFor="time">timp limita per intrebare:</label>
-                    <select name="" id="time" value={formState.timeLimit} onChange={(e)=>setFormState({...formState, timeLimit: e.target.value})}>
-                        <option value={formState.timeLimit}>{formState.timeLimit}</option>
-                        {timeData.map((t)=>(
-                            <option key={t.id} value={t.sec}>{t.sec}</option>
-                        ))}
-                    </select>
-                </div>
-                <button type="submit" className="start-btn">
-                    Începe Quiz-ul
-                </button>
-            </form>
-            {state.history.length > 0 && (
-      <div className="history-section">
-        <h3>Istoric Jocuri</h3>
-        <ul>
-          {state.history.slice(0, 5).map(game => (
-            <li key={game.id}>
-               {game.userName}| {game.date} - {game.category}: <strong>{game.score}/{game.totalQuestions}</strong>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
+                    <div className="form-group mb-3">
+                        <label htmlFor="category" className="form-label fw-bold">Alege categoriile:</label>
+                        <select 
+                            id="category" 
+                            className={`form-select`}
+                            value={formState.category} 
+                            onChange={(e) => setFormState(prev => ({ ...prev, category: e.target.value }))}
+                        >
+                            <option value={formState.category}>{formState.category}</option>
+                            {categories.map((c) => (
+                                <option key={c.id} value={c.category}>{c.category}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="form-group mb-3">
+                        <label htmlFor="difficulty" className="form-label fw-bold">Alege dificultatea:</label>
+                        <select 
+                            id="difficulty" 
+                            className={`form-select`}
+                            value={formState.difficulty} 
+                            onChange={(e) => setFormState(prev => ({ ...prev, difficulty: e.target.value }))}
+                        >
+                            <option value={formState.difficulty}>{formState.difficulty}</option>
+                            {difficulties.map((d) => (
+                                <option key={d.id} value={d.difficulty}>{d.difficulty}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="form-group mb-4">
+                        <label htmlFor="time" className="form-label fw-bold">Timp limita per intrebare:</label>
+                        <select 
+                            id="time" 
+                            className={`form-select`}
+                            value={formState.timeLimit} 
+                            onChange={(e) => setFormState(prev => ({ ...prev, timeLimit: e.target.value }))}
+                        >
+                            <option value={formState.timeLimit}>{formState.timeLimit}</option>
+                            {times.map((t) => (
+                                <option key={t.id} value={t.sec}>{t.sec}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <button type="submit" className="btn btn-primary btn-lg w-100 shadow-sm fw-bold start-btn">
+                        Începe Quiz-ul
+                    </button>
+                </form>
+            </div>
+
+            <div className="mt-5 card shadow-sm p-3">
+                <HistorySection />
+            </div>
         </section>
-    )
-}
+    );
+});
+
+export default StartPage;

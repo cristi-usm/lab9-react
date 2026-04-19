@@ -1,10 +1,9 @@
-import { createContext, useReducer, useEffect } from "react"
+import { useReducer, useEffect, useMemo, memo } from "react";
 import questionsData from "../data/questions.json";
-
-export const QuizContext = createContext()
+import { QuizContext } from "./CreateQuizContext";
 
 const initalState = {
-    status: "idle", //idle - pagina start, active - rezolvarea testuluiu, finished - pagina cu score
+    status: "idle",
     questions: [],
     currentQuestionIndex: 0,
     userAnswers: [],
@@ -18,92 +17,100 @@ const initalState = {
         timeLimit: 30
     },
     history: JSON.parse(localStorage.getItem("quiz_history")) || []
-}
+};
 
-function reducer (state, action){
-    switch(action.type){
+function reducer(state, action) {
+    switch (action.type) {
         case "START_QUIZ": {
-    const { name, category, difficulty, timeLimit } = action.payload;
+            const { name, category, difficulty, timeLimit } = action.payload;
+            let filteredQuestions = questionsData.questions;
 
-    let filteredQuestions = questionsData.questions;
+            if (category !== "Toate") {
+                filteredQuestions = filteredQuestions.filter((q) => q.category === category);
+            }
 
-    if (category !== "Toate") {
-        filteredQuestions = filteredQuestions.filter((q) => q.category === category);
-    }
+            if (difficulty !== "Toate") {
+                filteredQuestions = filteredQuestions.filter((q) => q.difficulty === difficulty);
+            }
 
-    if (difficulty !== "Toate") {
-        filteredQuestions = filteredQuestions.filter((q) => q.difficulty === difficulty);
-    }
+            const shuffled = [...filteredQuestions].sort(() => Math.random() - 0.5);
 
-    const shuffled = [...filteredQuestions].sort(() => Math.random() - 0.5);
-
-    return {
-        ...initalState, 
-        status: "active",
-        userName: name,
-        questions: shuffled,
-        settings: {
-            ...state.settings,
-            category,
-            difficulty, 
-            timeLimit: Number(timeLimit)
+            return {
+                ...initalState,
+                status: "active",
+                userName: name,
+                questions: shuffled,
+                history: state.history,
+                settings: {
+                    category,
+                    difficulty,
+                    timeLimit: Number(timeLimit)
+                }
+            };
         }
-    };
-}
 
         case "ANSWER_QUESTION": {
-            const isCorrect = action.payload.answer == action.payload.correctAnswer 
-            const newStreak = isCorrect ? state.streak + 1 : 0
+            const isCorrect = action.payload.answer == action.payload.correctAnswer;
+            const newStreak = isCorrect ? state.streak + 1 : 0;
 
             return {
                 ...state,
-                score: isCorrect ? state.score + 1: state.score,
+                score: isCorrect ? state.score + 1 : state.score,
                 streak: newStreak,
                 maxStreak: Math.max(state.maxStreak, newStreak),
                 userAnswers: [...state.userAnswers, action.payload],
                 status: state.currentQuestionIndex + 1 === state.questions.length ? "finished" : state.status,
                 currentQuestionIndex: state.currentQuestionIndex + 1
-            }
+            };
         }
-        case "RESET": return {...initalState, history: JSON.parse(localStorage.getItem("quiz_history")) || [] }
+
+        case "RESET":
+            return { 
+                ...initalState, 
+                history: JSON.parse(localStorage.getItem("quiz_history")) || [] 
+            };
+
         case "UPDATE_HISTORY":
             return {
                 ...state,
                 history: action.payload
             };
-        default: throw new Error("Actiune necusnoscuta")
+
+        default:
+            throw new Error("Actiune necusnoscuta");
     }
 }
 
-
-export function QuizProvider({children}){
-    const [state, dispatch] = useReducer(reducer, initalState)
+export const QuizProvider = memo(function QuizProvider({ children }) {
+    const [state, dispatch] = useReducer(reducer, initalState);
 
     useEffect(() => {
-    if (state.status === "finished") {
-      const sessionData = {
-        id: Date.now(),
-        date: new Date().toLocaleString(),
-        userName: state.userName,
-        score: state.score,
-        totalQuestions: state.questions.length,
-        category: state.settings.category
-      };
+        if (state.status === "finished") {
+            const sessionData = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                userName: state.userName,
+                score: state.score,
+                totalQuestions: state.questions.length,
+                category: state.settings.category
+            };
 
-      const existingHistory = JSON.parse(localStorage.getItem("quiz_history")) || [];
-      const updatedHistory = [sessionData, ...existingHistory];
+            const existingHistory = JSON.parse(localStorage.getItem("quiz_history")) || [];
+            const updatedHistory = [sessionData, ...existingHistory];
 
-      localStorage.setItem("quiz_history", JSON.stringify(updatedHistory));
-      
-      dispatch({ type: "UPDATE_HISTORY", payload: updatedHistory });
-    }
-  }, [state.status, state.questions.length, state.score, state.settings.category, state.userName]);
+            localStorage.setItem("quiz_history", JSON.stringify(updatedHistory));
+            dispatch({ type: "UPDATE_HISTORY", payload: updatedHistory });
+        }
+    }, [state.status, state.questions.length, state.score, state.settings.category, state.userName]);
 
+    const contextValue = useMemo(() => ({
+        state,
+        dispatch
+    }), [state]);
 
-    return(
-        <QuizContext.Provider value = {{state, dispatch}}>
+    return (
+        <QuizContext.Provider value={contextValue}>
             {children}
         </QuizContext.Provider>
-    )
-}
-
+    );
+});
