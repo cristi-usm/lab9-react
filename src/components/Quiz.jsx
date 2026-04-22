@@ -3,8 +3,19 @@ import { useDispatchContext, useStateContext } from "../context/QuizContext"
 import Option from "./Option"
 import "./Quiz.css"
 
+function difficultyHelper (diff) {
+    switch (diff) {
+        case "easy":
+            return "quiz-container-difficulty-easy"
+        case "medium":
+            return "quiz-container-difficulty-medium"
+        case "hard":
+            return "quiz-container-difficulty-hard"
+    }
+}
+
 export default function Quiz () {
-    const {  time, questions, questionsNumber, category } = useStateContext()
+    const {  streak, time, questions, questionsNumber, category } = useStateContext()
     const dispatch = useDispatchContext()
     const i = questionsNumber.current
     console.log(questions)
@@ -34,6 +45,10 @@ export default function Quiz () {
                     id: i + 1,
                     answer: questions[i].correct_answer
                 })
+                dispatch({
+                    type: "RESET_STREAK",
+                    id: i + 1
+                })
                 setTimeout(() => {
                     dispatch({
                         type: "NEXT_QUESTION"
@@ -51,7 +66,13 @@ export default function Quiz () {
                 <p>{time.current}s</p>
             </div>
             <div className="quiz-container-question">
-                <p className="quiz-container-category">{category.value}</p>
+                <div className="quiz-container-info">
+                    <p className="quiz-container-category">{category.value}</p>
+                    <div className="quiz-container-info-dff-streak">
+                        <p className={difficultyHelper(questions[i].difficulty)}>{questions[i].difficulty}</p>
+                        <p className={streak > 1 ? "quiz-container-streak" : "hidden"}>x{streak}</p>
+                    </div>
+                </div>
                 <p className="quiz-question-text">{questions[i].question}</p>
                 <div className="quiz-container-options">
                     {questions[i].options.map((opt) => {

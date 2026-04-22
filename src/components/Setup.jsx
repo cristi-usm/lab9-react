@@ -1,10 +1,8 @@
-import { useRef } from "react"
-import { useDispatchContext, useStateContext } from "../context/QuizContext"
+import { useRef, useState } from "react"
+import { useDispatchContext } from "../context/QuizContext"
 import "./Setup.css"
 
 export default function Setup () {
-
-    const { name, category, questionsNumber, time, _questions } = useStateContext()
     const dispatch = useDispatchContext()
 
     const nameRef = useRef(null)
@@ -12,13 +10,29 @@ export default function Setup () {
     const questionNumbersRef = useRef(null)
     const timeRef = useRef(null)
 
+    const [errors, setErrors] = useState({})
+
     function startHandler () {
+        const name = nameRef.current.value.trim()
+        const category = categoryRef.current.value
+        const questionsNumber = questionNumbersRef.current.value
+        const time = timeRef.current.value
+
+        const newErrors = {}
+        if (!name) newErrors.name = "Trebuie sa introduci numele tau!"
+        if (!category) newErrors.category = "Trebuie sa alegi o categorie!"
+        if (!questionsNumber) newErrors.questionsNumber = "Trebuie sa alegi un numar!"
+        if (!time) newErrors.time = "Trebuie sa alegi un timp!"
+
+        setErrors(newErrors)
+        if (Object.keys(newErrors).length > 0) return
+
         dispatch({
             type: "START_QUIZ",
-            name: nameRef.current.value,
-            category: categoryRef.current.value,
-            questionsNumber: Number(questionNumbersRef.current.value),
-            time: Number(timeRef.current.value)
+            name,
+            category,
+            questionsNumber: Number(questionsNumber),
+            time: Number(time)
         })
     }
 
@@ -29,54 +43,45 @@ export default function Setup () {
 
             <div className="setup-container-input-label">
                 <p>Introdu numele tau</p>
-                <input ref={nameRef} placeholder="Numele tau aici..."
-                onBlur={() => dispatch({
-                    type: "TOUCH_FIELD",
-                    field: "name"
-                })}></input>
-                <p className={(name.value === null || name.value === "") && name.touched ? "input-text-error" : "hidden"}>Trebuie sa introduci numele tau aici!</p>
+                <input ref={nameRef} placeholder="Numele tau aici..." />
+                {errors.name && <p className="input-text-error">{errors.name}</p>}
             </div>
+
             <div className="setup-container-select-label">
                 <p>Selecteaza categoria</p>
-                <select ref={categoryRef} onBlur={() => dispatch({
-                    type: "TOUCH_FIELD",
-                    field: "category"
-                })}>
+                <select ref={categoryRef}>
                     <option value="all">Toate</option>
                     <option value="cinema">Cinema</option>
                     <option value="geography">Geografie</option>
                     <option value="science">Stiinta</option>
                     <option value="sport">Sport</option>
                 </select>
-                <p className={category.value === null && category.touched ? "input-text-error" : "hidden"}>Trebuie sa alegi o categorie aici!</p>
+                {errors.category && <p className="input-text-error">{errors.category}</p>}
             </div>
+
             <div className="setup-container-select-label">
                 <p>Numar intrebari</p>
-                <select ref={questionNumbersRef} onBlur={() => dispatch({
-                    type: "TOUCH_FIELD",
-                    field: "questionsNumber"
-                })}>
+                <select ref={questionNumbersRef}>
                     <option value="5">5 intrebari</option>
                     <option value="10">10 intrebari</option>
                     <option value="15">15 intrebari</option>
                 </select>
-                <p className={questionsNumber.value === null && questionsNumber.touched ? "input-text-error" : "hidden"}>Trebuie sa alegi un numar aici!</p>
+                {errors.questionsNumber && <p className="input-text-error">{errors.questionsNumber}</p>}
             </div>
+
             <div className="setup-container-select-label">
                 <p>Timp per intrebare</p>
-                <select ref={timeRef} onBlur={() => dispatch({
-                    type: "TOUCH_FIELD",
-                    field: "time"
-                })}>
+                <select ref={timeRef}>
                     <option value="10">10 secunde</option>
                     <option value="15">15 secunde</option>
                     <option value="20">20 secunde</option>
                     <option value="25">25 secunde</option>
                     <option value="30">30 secunde</option>
                 </select>
-                <p className={time.value === null && time.touched ? "input-text-error" : "hidden"}>Trebuie sa alegi un timp aici!</p>
+                {errors.time && <p className="input-text-error">{errors.time}</p>}
             </div>
-            <button onClick={() => startHandler()}>Incepe Quiz-ul!</button>
+
+            <button onClick={startHandler}>Incepe Quiz-ul!</button>
         </div>
     )
 }

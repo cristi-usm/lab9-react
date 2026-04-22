@@ -58,10 +58,14 @@
 .quiz-container-question {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   width: 100%;
   text-align: center;
+}
+
+.quiz-container-question p.quiz-question-text {
+  align-self: center;
 }
 
 .quiz-container-category {
@@ -118,4 +122,64 @@ p.quiz-question-text {
   p.quiz-question-text {
     font-size: 1.2rem;
   }
+}
+
+/* ── Difficulty badges ── */
+.quiz-container-difficulty-easy,
+.quiz-container-difficulty-medium,
+.quiz-container-difficulty-hard {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.2rem 0.85rem;
+  display: inline-block;
+}
+
+.quiz-container-difficulty-easy {
+  color: #1a7a1a;
+  border: 1.5px solid #1a7a1a;
+  background-color: color-mix(in srgb, #1a7a1a 8%, var(--bg));
+}
+
+.quiz-container-difficulty-medium {
+  color: #b06000;
+  border: 1.5px solid #b06000;
+  background-color: color-mix(in srgb, #b06000 8%, var(--bg));
+}
+
+.quiz-container-difficulty-hard {
+  color: #cc0000;
+  border: 1.5px solid #cc0000;
+  background-color: color-mix(in srgb, #cc0000 8%, var(--bg));
+}
+
+/* ── Streak ── */
+.quiz-container-streak {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b06000;
+}
+
+.quiz-container-streak::before {
+  content: '🔥 Streak activ! ';
+}
+
+/* ── Info row: category stanga, difficulty+streak dreapta ── */
+.quiz-container-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.quiz-container-info-dff-streak {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }

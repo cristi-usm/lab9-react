@@ -1,0 +1,300 @@
+/* Results.css */
+
+.results-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 720px;
+  padding: 3rem 2rem 4rem;
+}
+
+/* ── Header ── */
+.results-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 0.4rem;
+}
+
+.results-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.results-title span {
+  color: var(--text-muted);
+}
+
+/* ── Score block ── */
+.results-score-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.results-score-main {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.results-score-number {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.results-score-pct {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: -0.02em;
+}
+
+.results-score-bar {
+  width: 100%;
+  height: 4px;
+  background-color: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.results-score-bar-fill {
+  height: 100%;
+  background-color: var(--text-primary);
+  border-radius: 999px;
+  transition: width 0.8s ease;
+}
+
+/* ── Sections ── */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.results-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Per category ── */
+.results-category-row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.results-category-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+
+.results-category-bar {
+  height: 3px;
+  background-color: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.results-category-bar-fill {
+  height: 100%;
+  background-color: var(--text-primary);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.results-category-score {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Filters ── */
+.results-filters {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.results-filter-btn {
+  padding: 0.3rem 0.85rem;
+  font-size: 0.75rem;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.results-filter-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.results-filter-btn.active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg);
+}
+
+/* ── Answer rows ── */
+.results-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.results-answer-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg);
+  transition: border-color var(--transition);
+}
+
+.results-answer-row.correct {
+  border-color: #1a7a1a;
+  background-color: color-mix(in srgb, #1a7a1a 5%, var(--bg));
+}
+
+.results-answer-row.wrong {
+  border-color: var(--border);
+}
+
+.results-answer-icon {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.results-answer-row.correct .results-answer-icon { color: #1a7a1a; }
+.results-answer-row.wrong  .results-answer-icon { color: #cc0000; }
+
+.results-answer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.results-answer-question {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.results-answer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.results-answer-meta strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ── History table ── */
+.results-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.results-history-table th {
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-history-table td {
+  padding: 0.65rem 0.75rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.results-history-table tr:last-child td {
+  border-bottom: none;
+}
+
+.results-history-table tr:hover td {
+  background-color: var(--surface);
+}
+
+/* ── Reset button ── */
+.results-reset-btn {
+  align-self: flex-start;
+  padding: 0.8rem 2rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background-color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform 0.15s ease;
+}
+
+.results-reset-btn:hover {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.results-reset-btn:active {
+  transform: scale(0.98);
+}
+
+/* ── Fade in ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.results-header   { animation: fadeUp 0.4s ease both 0.05s; }
+.results-score-block { animation: fadeUp 0.4s ease both 0.1s; }
+.results-section:nth-of-type(1) { animation: fadeUp 0.4s ease both 0.15s; }
+.results-section:nth-of-type(2) { animation: fadeUp 0.4s ease both 0.2s; }
+.results-section:nth-of-type(3) { animation: fadeUp 0.4s ease both 0.25s; }
+.results-reset-btn { animation: fadeUp 0.4s ease both 0.3s; }

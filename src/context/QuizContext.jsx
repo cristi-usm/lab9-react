@@ -10,9 +10,11 @@ const DispatchContext = createContext()
 const initialState = {
     name: { value: null, touched: false },
     category: { value: null, touched: false },
-    questionsNumber: { value: null, touched: false },
-    time: { value: null, timer: null, touched: false },
+    questionsNumber: { value: null, touched: false, current: null },
+    time: { value: null, timer: null, touched: false, current: null },
     started: false,
+    history: null,
+    streak: 0,
     questions: []
 }
 
@@ -29,6 +31,25 @@ function questionsHelper (name, length) {
         default:
             return null
     }
+}
+
+function streakHelper (state, id, answer) {
+    const currQuest = state.questions[id-1]
+    const prevQuest = state.questions[id-2]
+
+    if (id > 1) {
+        if (answer === currQuest.correct_answer &&
+            prevQuest.selected_answer === prevQuest.correct_answer) {
+            return state.streak + 1
+        } else if (answer === null) {
+            return 0
+        } else {
+            return 0
+        }
+    } else {
+        return answer === currQuest.correct_answer ? 1 : 0
+    }
+
 }
 
 function reducer (state, action) {
@@ -54,6 +75,7 @@ function reducer (state, action) {
                     current: action.time,
                     value: action.time
                 },
+                streak: 0,
                 started: true,
                 questions: questionsHelper(action.category, action.questionsNumber)
             }
@@ -68,6 +90,7 @@ function reducer (state, action) {
         case "ANSWER_QUESTION":
             return {
                 ...state,
+                streak: streakHelper(state, action.id, action.answer),
                 questions: state.questions.map((question) => {
                     if (question.id === action.id) {
                         return {
@@ -101,6 +124,21 @@ function reducer (state, action) {
                     ...state.time,
                     current: state.time.value
                 }
+            }
+        case "RESET_STREAK":
+            return {
+                ...state,
+                streak: streakHelper(state, action.id, null)
+            }
+        case "RESET":
+            return {
+                ...initialState,
+                history: [...state.history || [], state]
+            }
+        case "FINISH_QUIZ":
+            return {
+                ...state,
+                history: [...state.history || [], state]
             }
     }
 }
