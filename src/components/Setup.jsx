@@ -4,22 +4,22 @@ import "./Setup.css"
 
 export default function Setup () {
 
-    const { name, category, questionNumber, time, questions } = useStateContext()
+    const { name, category, questionsNumber, time, _questions } = useStateContext()
     const dispatch = useDispatchContext()
 
     const nameRef = useRef(null)
     const categoryRef = useRef(null)
-    const questionNumberRef = useRef(null)
+    const questionNumbersRef = useRef(null)
     const timeRef = useRef(null)
 
     function startHandler () {
-        return {
+        dispatch({
             type: "START_QUIZ",
             name: nameRef.current.value,
             category: categoryRef.current.value,
-            questionNumber: questionNumberRef.current.value,
-            timeRef: timeRef.current.value
-        }
+            questionsNumber: Number(questionNumbersRef.current.value),
+            time: Number(timeRef.current.value)
+        })
     }
 
     return (
@@ -30,17 +30,17 @@ export default function Setup () {
             <div className="setup-container-input-label">
                 <p>Introdu numele tau</p>
                 <input ref={nameRef} placeholder="Numele tau aici..."
-                onBlur={dispatch({
+                onBlur={() => dispatch({
                     type: "TOUCH_FIELD",
                     field: "name"
                 })}></input>
-                <p className={name.value === null && name.touched ? "input-text-error" : "hidden"}>Trebuie sa introduci numele tau aici!</p>
+                <p className={(name.value === null || name.value === "") && name.touched ? "input-text-error" : "hidden"}>Trebuie sa introduci numele tau aici!</p>
             </div>
             <div className="setup-container-select-label">
                 <p>Selecteaza categoria</p>
-                <select ref={categoryRef} onBlur={dispatch({
+                <select ref={categoryRef} onBlur={() => dispatch({
                     type: "TOUCH_FIELD",
-                    field: "name"
+                    field: "category"
                 })}>
                     <option value="all">Toate</option>
                     <option value="cinema">Cinema</option>
@@ -52,19 +52,19 @@ export default function Setup () {
             </div>
             <div className="setup-container-select-label">
                 <p>Numar intrebari</p>
-                <select ref={questionNumberRef} onBlur={dispatch({
+                <select ref={questionNumbersRef} onBlur={() => dispatch({
                     type: "TOUCH_FIELD",
-                    field: "questionNumber"
+                    field: "questionsNumber"
                 })}>
                     <option value="5">5 intrebari</option>
                     <option value="10">10 intrebari</option>
                     <option value="15">15 intrebari</option>
                 </select>
-                <p className={questionNumber.value === null && questionNumber.touched ? "input-text-error" : "hidden"}>Trebuie sa alegi un numar aici!</p>
+                <p className={questionsNumber.value === null && questionsNumber.touched ? "input-text-error" : "hidden"}>Trebuie sa alegi un numar aici!</p>
             </div>
             <div className="setup-container-select-label">
                 <p>Timp per intrebare</p>
-                <select ref={timeRef} onBlur={dispatch({
+                <select ref={timeRef} onBlur={() => dispatch({
                     type: "TOUCH_FIELD",
                     field: "time"
                 })}>

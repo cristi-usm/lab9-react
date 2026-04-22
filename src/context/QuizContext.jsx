@@ -2,7 +2,7 @@ import cinema from "../data/cinema.json"
 import geography from "../data/geography.json"
 import science from "../data/science.json"
 import sport from "../data/sport.json"
-import { createContext, useContext, useReducer } from "react";
+import { act, createContext, useContext, useReducer } from "react";
 
 const StateContext = createContext()
 const DispatchContext = createContext()
@@ -11,20 +11,21 @@ const initialState = {
     name: { value: null, touched: false },
     category: { value: null, touched: false },
     questionsNumber: { value: null, touched: false },
-    time: { value: null, touched: false },
+    time: { value: null, timer: null, touched: false },
+    started: false,
     questions: []
 }
 
-function questionsHelper (name) {
+function questionsHelper (name, length) {
     switch (name) {
         case "cinema":
-            return cinema
+            return cinema.slice(0, length)
         case "geography":
-            return geography
+            return geography.slice(0, length)
         case "science":
-            return science
+            return science.slice(0, length)
         case "sport":
-            return sport
+            return sport.slice(0, length)
         default:
             return null
     }
@@ -36,30 +37,70 @@ function reducer (state, action) {
             return {
                 ...state,
                 name: {
+                    ...state.name,
                     value: action.name
                 },
                 category: {
+                    ...state.category,
                     value: action.category
                 },
                 questionsNumber: {
-                    value: action.questions
+                    ...state.questionsNumber,
+                    current: 0,
+                    value: action.questionsNumber
                 },
                 time: {
+                    ...state.time,
+                    current: action.time,
                     value: action.time
                 },
-                questions: questionsHelper(action.category)
+                started: true,
+                questions: questionsHelper(action.category, action.questionsNumber)
             }
         case "TOUCH_FIELD":
             return {
                 ...state,
                 [action.field]: {
+                    ...state[action.field],
                     touched: true
                 }
             }
-        case "VALIDATE_ALL":
+        case "ANSWER_QUESTION":
             return {
                 ...state,
-                
+                questions: state.questions.map((question) => {
+                    if (question.id === action.id) {
+                        return {
+                            ...question,
+                            selected_answer: action.answer
+                        }
+                    }
+                    return question
+                })
+            }
+        case "VALIDATE_ALL":
+            return {
+                ...state,   
+            }
+        case "TIMER": 
+            return {
+                ...state,
+                time: {
+                    ...state.time,
+                    current: state.time.current--
+                }
+            }
+        case "NEXT_QUESTION":
+            return {
+                ...state,
+                questionsNumber: {
+                    ...state.questionsNumber,
+                    current: state.questionsNumber.current+1
+                },
+                time: {
+                    ...state.time,
+                    current: state.time.value
+                }
             }
     }
 }

@@ -1,0 +1,55 @@
+/* Option.css */
+
+.question-container {
+  width: 100%;
+  animation: fadeUp 0.3s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.question-container button {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 400;
+  text-align: left;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    transform 0.15s ease;
+}
+
+.question-container button:hover {
+  border-color: var(--text-primary);
+  background-color: var(--surface);
+}
+
+.question-container button:active {
+  transform: scale(0.98);
+}
+
+/* ── Answer states ── */
+.question-correct {
+  border-color: #1a7a1a !important;
+  background-color: color-mix(in srgb, #1a7a1a 8%, var(--bg)) !important;
+  color: #1a7a1a !important;
+  cursor: default !important;
+  pointer-events: none;
+}
+
+.question-wrong {
+  border-color: #cc0000 !important;
+  background-color: color-mix(in srgb, #cc0000 8%, var(--bg)) !important;
+  color: #cc0000 !important;
+  cursor: default !important;
+  pointer-events: none;
+}
