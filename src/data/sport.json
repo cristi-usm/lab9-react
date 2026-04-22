@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "question": "How often are the Summer Olympic Games held?",
+    "options": ["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"],
+    "correct_answer": "Every 4 years",
+    "selected_answer": null
+  },
+  {
+    "id": 2,
+    "question": "How many players does a football (soccer) team have on the pitch?",
+    "options": ["9", "10", "11", "12"],
+    "correct_answer": "11",
+    "selected_answer": null
+  },
+  {
+    "id": 3,
+    "question": "Who holds the world record in the 100 metres sprint?",
+    "options": ["Asafa Powell", "Justin Gatlin", "Usain Bolt", "Tyson Gay"],
+    "correct_answer": "Usain Bolt",
+    "selected_answer": null
+  },
+  {
+    "id": 4,
+    "question": "Which country has won the most FIFA World Cups?",
+    "options": ["Germany", "Argentina", "Brazil", "Italy"],
+    "correct_answer": "Brazil",
+    "selected_answer": null
+  },
+  {
+    "id": 5,
+    "question": "How many sets are played in men's Grand Slam tennis matches?",
+    "options": ["3", "5", "7", "Depends on the tournament"],
+    "correct_answer": "5",
+    "selected_answer": null
+  },
+  {
+    "id": 6,
+    "question": "Which sport is known as 'the king of sports'?",
+    "options": ["Basketball", "Football", "Cricket", "Tennis"],
+    "correct_answer": "Football",
+    "selected_answer": null
+  },
+  {
+    "id": 7,
+    "question": "How many rings does the Olympic symbol have, and what do they represent?",
+    "options": ["4 rings – the seasons", "5 rings – the continents", "6 rings – Olympic values", "5 rings – the founders"],
+    "correct_answer": "5 rings – the continents",
+    "selected_answer": null
+  },
+  {
+    "id": 8,
+    "question": "Who is widely considered the greatest basketball player of all time?",
+    "options": ["LeBron James", "Kobe Bryant", "Michael Jordan", "Magic Johnson"],
+    "correct_answer": "Michael Jordan",
+    "selected_answer": null
+  },
+  {
+    "id": 9,
+    "question": "In which sport is the term 'love' used for a score of zero?",
+    "options": ["Badminton", "Squash", "Table Tennis", "Tennis"],
+    "correct_answer": "Tennis",
+    "selected_answer": null
+  },
+  {
+    "id": 10,
+    "question": "How many points is a touchdown worth in American football?",
+    "options": ["3", "6", "7", "9"],
+    "correct_answer": "6",
+    "selected_answer": null
+  },
+  {
+    "id": 11,
+    "question": "Which Formula 1 team has won the most Constructors' Championships?",
+    "options": ["Mercedes", "Ferrari", "Red Bull", "McLaren"],
+    "correct_answer": "Ferrari",
+    "selected_answer": null
+  },
+  {
+    "id": 12,
+    "question": "How many Grand Slam titles did Rafael Nadal win in his career?",
+    "options": ["20", "22", "14", "18"],
+    "correct_answer": "22",
+    "selected_answer": null
+  },
+  {
+    "id": 13,
+    "question": "What is the official distance of a marathon?",
+    "options": ["40 km", "42.195 km", "43 km", "41.5 km"],
+    "correct_answer": "42.195 km",
+    "selected_answer": null
+  },
+  {
+    "id": 14,
+    "question": "In what year was FIFA founded?",
+    "options": ["1900", "1904", "1908", "1912"],
+    "correct_answer": "1904",
+    "selected_answer": null
+  },
+  {
+    "id": 15,
+    "question": "Which country won the first Rugby World Cup in 1987?",
+    "options": ["Australia", "England", "South Africa", "New Zealand"],
+    "correct_answer": "New Zealand",
+    "selected_answer": null
+  }
+]

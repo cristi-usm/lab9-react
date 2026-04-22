@@ -1,0 +1,166 @@
+/* Setup.css — inherits global tokens from Header.css (:root) */
+
+/* ── Page wrapper ── */
+.setup-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 3rem 1.5rem;
+  background-color: var(--bg);
+  transition: background-color var(--transition);
+}
+
+/* ── Titles ── */
+.setup-container h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1;
+}
+
+.setup-container h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin: 0 0 1rem 0;
+  letter-spacing: 0.01em;
+}
+
+/* ── Form card ── */
+.setup-container-input-label,
+.setup-container-select-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Labels (p1 renders as inline, we treat it as a label) ── */
+.setup-container-input-label p1,
+.setup-container-select-label p1 {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Input & Select shared styles ── */
+.setup-container-input-label input,
+.setup-container-select-label select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.setup-container-input-label input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.setup-container-input-label input:focus,
+.setup-container-select-label select:focus {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+/* Custom dropdown arrow */
+.setup-container-select-label {
+  position: relative;
+}
+
+.setup-container-select-label select {
+  padding-right: 2.5rem;
+}
+
+.setup-container-select-label::after {
+  content: '↓';
+  position: absolute;
+  right: 1rem;
+  bottom: calc(0.75rem + 1.6rem); /* offset for error text space */
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: transform var(--transition);
+}
+
+.setup-container-select-label:focus-within::after {
+  transform: rotate(180deg);
+}
+
+/* ── Error message ── */
+.input-text-error {
+  font-size: 0.75rem !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #cc0000 !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Start button ── */
+.setup-container > button {
+  margin-top: 0.5rem;
+  width: 100%;
+  max-width: 420px;
+  padding: 0.875rem 1rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background-color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    transform 0.15s ease;
+}
+
+.setup-container > button:hover {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.setup-container > button:active {
+  transform: scale(0.98);
+}
+
+/* ── Fade-in animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.setup-container h1        { animation: fadeUp 0.4s ease both 0.05s; }
+.setup-container h2        { animation: fadeUp 0.4s ease both 0.1s; }
+.setup-container-input-label:nth-of-type(1)  { animation: fadeUp 0.4s ease both 0.15s; }
+.setup-container-select-label:nth-of-type(1) { animation: fadeUp 0.4s ease both 0.2s; }
+.setup-container-select-label:nth-of-type(2) { animation: fadeUp 0.4s ease both 0.25s; }
+.setup-container-select-label:nth-of-type(3) { animation: fadeUp 0.4s ease both 0.3s; }
+.setup-container > button  { animation: fadeUp 0.4s ease both 0.35s; }

@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "question": "Which chemical element has the symbol 'O'?",
+    "options": ["Osmium", "Oxygen", "Gold", "Oganesson"],
+    "correct_answer": "Oxygen",
+    "selected_answer": null
+  },
+  {
+    "id": 2,
+    "question": "How many bones does the adult human body have?",
+    "options": ["186", "206", "226", "246"],
+    "correct_answer": "206",
+    "selected_answer": null
+  },
+  {
+    "id": 3,
+    "question": "What is the approximate speed of light in a vacuum?",
+    "options": ["300,000 km/s", "150,000 km/s", "450,000 km/s", "200,000 km/s"],
+    "correct_answer": "300,000 km/s",
+    "selected_answer": null
+  },
+  {
+    "id": 4,
+    "question": "What is the chemical formula for water?",
+    "options": ["HO", "H2O", "H2O2", "HO2"],
+    "correct_answer": "H2O",
+    "selected_answer": null
+  },
+  {
+    "id": 5,
+    "question": "Who formulated the theory of relativity?",
+    "options": ["Isaac Newton", "Nikola Tesla", "Albert Einstein", "Stephen Hawking"],
+    "correct_answer": "Albert Einstein",
+    "selected_answer": null
+  },
+  {
+    "id": 6,
+    "question": "Which is the most abundant gas in Earth's atmosphere?",
+    "options": ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"],
+    "correct_answer": "Nitrogen",
+    "selected_answer": null
+  },
+  {
+    "id": 7,
+    "question": "What is the atomic number of carbon?",
+    "options": ["4", "6", "8", "12"],
+    "correct_answer": "6",
+    "selected_answer": null
+  },
+  {
+    "id": 8,
+    "question": "Which organ produces insulin?",
+    "options": ["Liver", "Kidneys", "Pancreas", "Spleen"],
+    "correct_answer": "Pancreas",
+    "selected_answer": null
+  },
+  {
+    "id": 9,
+    "question": "Who discovered the law of universal gravitation?",
+    "options": ["Galileo Galilei", "Isaac Newton", "Johannes Kepler", "René Descartes"],
+    "correct_answer": "Isaac Newton",
+    "selected_answer": null
+  },
+  {
+    "id": 10,
+    "question": "How many chromosomes does a normal human cell have?",
+    "options": ["23", "44", "46", "48"],
+    "correct_answer": "46",
+    "selected_answer": null
+  },
+  {
+    "id": 11,
+    "question": "Which is the heaviest subatomic particle among these?",
+    "options": ["Electron", "Proton", "Neutron", "Proton and neutron have equal mass"],
+    "correct_answer": "Neutron",
+    "selected_answer": null
+  },
+  {
+    "id": 12,
+    "question": "What type of wave is sound?",
+    "options": ["Transverse wave", "Longitudinal wave", "Electromagnetic wave", "Surface wave"],
+    "correct_answer": "Longitudinal wave",
+    "selected_answer": null
+  },
+  {
+    "id": 13,
+    "question": "What is the SI unit of force?",
+    "options": ["Pascal", "Joule", "Newton", "Watt"],
+    "correct_answer": "Newton",
+    "selected_answer": null
+  },
+  {
+    "id": 14,
+    "question": "Which planet has the most known natural satellites?",
+    "options": ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    "correct_answer": "Saturn",
+    "selected_answer": null
+  },
+  {
+    "id": 15,
+    "question": "What is the outermost layer of the Earth?",
+    "options": ["Mantle", "Core", "Lithosphere", "Crust"],
+    "correct_answer": "Crust",
+    "selected_answer": null
+  }
+]
