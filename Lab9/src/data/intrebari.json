@@ -1,0 +1,364 @@
+[
+  {
+    "id": 1,
+    "intrebare": "Cine canta melodia 'Shape of You'?",
+    "optiuni": ["Ed Sheeran", "Justin Bieber", "The Weeknd", "Drake"],
+    "raspunsCorect": "Ed Sheeran",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 2,
+    "intrebare": "Cine canta 'Blinding Lights'?",
+    "optiuni": ["The Weeknd", "Drake", "Post Malone", "Travis Scott"],
+    "raspunsCorect": "The Weeknd",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 3,
+    "intrebare": "Melodia 'Bad Guy' apartine cui?",
+    "optiuni": ["Billie Eilish", "Ariana Grande", "Dua Lipa", "Taylor Swift"],
+    "raspunsCorect": "Billie Eilish",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 4,
+    "intrebare": "Cine canta 'Levitating'?",
+    "optiuni": ["Dua Lipa", "Doja Cat", "Rihanna", "Adele"],
+    "raspunsCorect": "Dua Lipa",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 5,
+    "intrebare": "Cine canta 'Rolling in the Deep'?",
+    "optiuni": ["Adele", "Sia", "Lady Gaga", "Katy Perry"],
+    "raspunsCorect": "Adele",
+    "categorie": "Pop",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 6,
+    "intrebare": "Cine canta 'Firework'?",
+    "optiuni": ["Katy Perry", "Pink", "Rihanna", "Beyonce"],
+    "raspunsCorect": "Katy Perry",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 7,
+    "intrebare": "Cine canta 'Halo'?",
+    "optiuni": ["Beyonce", "Alicia Keys", "Rihanna", "Nicki Minaj"],
+    "raspunsCorect": "Beyonce",
+    "categorie": "Pop",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 8,
+    "intrebare": "Melodia 'Sorry' apartine cui?",
+    "optiuni": ["Justin Bieber", "Shawn Mendes", "Drake", "Ed Sheeran"],
+    "raspunsCorect": "Justin Bieber",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 9,
+    "intrebare": "Cine canta 'Shake It Off'?",
+    "optiuni": ["Taylor Swift", "Selena Gomez", "Ariana Grande", "Demi Lovato"],
+    "raspunsCorect": "Taylor Swift",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 10,
+    "intrebare": "Cine canta 'Poker Face'?",
+    "optiuni": ["Lady Gaga", "Madonna", "Kesha", "Britney Spears"],
+    "raspunsCorect": "Lady Gaga",
+    "categorie": "Pop",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 11,
+    "intrebare": "Cine canta 'Chandelier'?",
+    "optiuni": ["Sia", "Adele", "Pink", "Rihanna"],
+    "raspunsCorect": "Sia",
+    "categorie": "Pop",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 12,
+    "intrebare": "Cine canta 'Umbrella'?",
+    "optiuni": ["Rihanna", "Beyonce", "Alicia Keys", "Nicki Minaj"],
+    "raspunsCorect": "Rihanna",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 13,
+    "intrebare": "Cine canta 'Perfect'?",
+    "optiuni": ["Ed Sheeran", "Sam Smith", "Shawn Mendes", "Lewis Capaldi"],
+    "raspunsCorect": "Ed Sheeran",
+    "categorie": "Pop",
+    "dificultate": "usor"
+  },
+  {
+    "id": 14,
+    "intrebare": "Cine canta 'Someone Like You'?",
+    "optiuni": ["Adele", "Sia", "Billie Eilish", "Lorde"],
+    "raspunsCorect": "Adele",
+    "categorie": "Pop",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 15,
+    "intrebare": "Cine canta 'Counting Stars'?",
+    "optiuni": ["OneRepublic", "Imagine Dragons", "Coldplay", "Maroon 5"],
+    "raspunsCorect": "OneRepublic",
+    "categorie": "Pop",
+    "dificultate": "mediu"
+  },
+
+  {
+    "id": 16,
+    "intrebare": "Cine canta 'God's Plan'?",
+    "optiuni": ["Drake", "Eminem", "Kanye West", "Future"],
+    "raspunsCorect": "Drake",
+    "categorie": "Rap",
+    "dificultate": "usor"
+  },
+  {
+    "id": 17,
+    "intrebare": "Cine canta 'Lose Yourself'?",
+    "optiuni": ["Eminem", "50 Cent", "Drake", "Jay-Z"],
+    "raspunsCorect": "Eminem",
+    "categorie": "Rap",
+    "dificultate": "usor"
+  },
+  {
+    "id": 18,
+    "intrebare": "Cine canta 'SICKO MODE'?",
+    "optiuni": ["Travis Scott", "Drake", "Future", "Post Malone"],
+    "raspunsCorect": "Travis Scott",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 19,
+    "intrebare": "Cine canta 'Rockstar'?",
+    "optiuni": ["Post Malone", "Drake", "Lil Wayne", "Kanye West"],
+    "raspunsCorect": "Post Malone",
+    "categorie": "Rap",
+    "dificultate": "usor"
+  },
+  {
+    "id": 20,
+    "intrebare": "Cine canta 'HUMBLE.'?",
+    "optiuni": ["Kendrick Lamar", "J. Cole", "Drake", "Travis Scott"],
+    "raspunsCorect": "Kendrick Lamar",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 21,
+    "intrebare": "Cine canta 'In Da Club'?",
+    "optiuni": ["50 Cent", "Eminem", "Snoop Dogg", "Dr. Dre"],
+    "raspunsCorect": "50 Cent",
+    "categorie": "Rap",
+    "dificultate": "usor"
+  },
+  {
+    "id": 22,
+    "intrebare": "Cine canta 'Empire State of Mind'?",
+    "optiuni": ["Jay-Z", "Nas", "Drake", "Kanye West"],
+    "raspunsCorect": "Jay-Z",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 23,
+    "intrebare": "Cine canta 'Stronger'?",
+    "optiuni": ["Kanye West", "Drake", "Eminem", "Future"],
+    "raspunsCorect": "Kanye West",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 24,
+    "intrebare": "Cine canta 'Lucid Dreams'?",
+    "optiuni": ["Juice WRLD", "Travis Scott", "Post Malone", "Drake"],
+    "raspunsCorect": "Juice WRLD",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 25,
+    "intrebare": "Cine canta 'Goosebumps'?",
+    "optiuni": ["Travis Scott", "Drake", "Future", "Lil Uzi Vert"],
+    "raspunsCorect": "Travis Scott",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 26,
+    "intrebare": "Cine canta 'Hotline Bling'?",
+    "optiuni": ["Drake", "Kanye West", "Jay-Z", "Eminem"],
+    "raspunsCorect": "Drake",
+    "categorie": "Rap",
+    "dificultate": "usor"
+  },
+  {
+    "id": 27,
+    "intrebare": "Cine canta 'Mask Off'?",
+    "optiuni": ["Future", "Drake", "Travis Scott", "21 Savage"],
+    "raspunsCorect": "Future",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 28,
+    "intrebare": "Cine canta 'Without Me'?",
+    "optiuni": ["Eminem", "Drake", "50 Cent", "Snoop Dogg"],
+    "raspunsCorect": "Eminem",
+    "categorie": "Rap",
+    "dificultate": "usor"
+  },
+  {
+    "id": 29,
+    "intrebare": "Cine canta 'Godzilla'?",
+    "optiuni": ["Eminem", "Drake", "Post Malone", "Kanye West"],
+    "raspunsCorect": "Eminem",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 30,
+    "intrebare": "Cine canta 'No Role Modelz'?",
+    "optiuni": ["J. Cole", "Drake", "Kendrick Lamar", "Future"],
+    "raspunsCorect": "J. Cole",
+    "categorie": "Rap",
+    "dificultate": "mediu"
+  },
+
+  {
+    "id": 31,
+    "intrebare": "Cine canta 'Bohemian Rhapsody'?",
+    "optiuni": ["Queen", "The Beatles", "Nirvana", "Pink Floyd"],
+    "raspunsCorect": "Queen",
+    "categorie": "Rock",
+    "dificultate": "usor"
+  },
+  {
+    "id": 32,
+    "intrebare": "Cine canta 'Smells Like Teen Spirit'?",
+    "optiuni": ["Nirvana", "Metallica", "AC/DC", "Linkin Park"],
+    "raspunsCorect": "Nirvana",
+    "categorie": "Rock",
+    "dificultate": "usor"
+  },
+  {
+    "id": 33,
+    "intrebare": "Cine canta 'In the End'?",
+    "optiuni": ["Linkin Park", "Green Day", "Nirvana", "Coldplay"],
+    "raspunsCorect": "Linkin Park",
+    "categorie": "Rock",
+    "dificultate": "usor"
+  },
+  {
+    "id": 34,
+    "intrebare": "Cine canta 'Nothing Else Matters'?",
+    "optiuni": ["Metallica", "Nirvana", "AC/DC", "Queen"],
+    "raspunsCorect": "Metallica",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 35,
+    "intrebare": "Cine canta 'Highway to Hell'?",
+    "optiuni": ["AC/DC", "Metallica", "Guns N Roses", "Queen"],
+    "raspunsCorect": "AC/DC",
+    "categorie": "Rock",
+    "dificultate": "usor"
+  },
+  {
+    "id": 36,
+    "intrebare": "Cine canta 'November Rain'?",
+    "optiuni": ["Guns N Roses", "Metallica", "Nirvana", "Queen"],
+    "raspunsCorect": "Guns N Roses",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 37,
+    "intrebare": "Cine canta 'Boulevard of Broken Dreams'?",
+    "optiuni": ["Green Day", "Linkin Park", "Coldplay", "Imagine Dragons"],
+    "raspunsCorect": "Green Day",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 38,
+    "intrebare": "Cine canta 'Radioactive'?",
+    "optiuni": ["Imagine Dragons", "Coldplay", "Linkin Park", "Green Day"],
+    "raspunsCorect": "Imagine Dragons",
+    "categorie": "Rock",
+    "dificultate": "usor"
+  },
+  {
+    "id": 39,
+    "intrebare": "Cine canta 'Viva la Vida'?",
+    "optiuni": ["Coldplay", "Imagine Dragons", "U2", "The Killers"],
+    "raspunsCorect": "Coldplay",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 40,
+    "intrebare": "Cine canta 'Numb'?",
+    "optiuni": ["Linkin Park", "Nirvana", "Metallica", "Green Day"],
+    "raspunsCorect": "Linkin Park",
+    "categorie": "Rock",
+    "dificultate": "usor"
+  },
+  {
+    "id": 41,
+    "intrebare": "Cine canta 'Enter Sandman'?",
+    "optiuni": ["Metallica", "AC/DC", "Nirvana", "Queen"],
+    "raspunsCorect": "Metallica",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 42,
+    "intrebare": "Cine canta 'Sweet Child O Mine'?",
+    "optiuni": ["Guns N Roses", "Queen", "AC/DC", "Metallica"],
+    "raspunsCorect": "Guns N Roses",
+    "categorie": "Rock",
+    "dificultate": "usor"
+  },
+  {
+    "id": 43,
+    "intrebare": "Cine canta 'The Scientist'?",
+    "optiuni": ["Coldplay", "U2", "The Killers", "Radiohead"],
+    "raspunsCorect": "Coldplay",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 44,
+    "intrebare": "Cine canta 'Clocks'?",
+    "optiuni": ["Coldplay", "U2", "Imagine Dragons", "Linkin Park"],
+    "raspunsCorect": "Coldplay",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  },
+  {
+    "id": 45,
+    "intrebare": "Cine canta 'Zombie'?",
+    "optiuni": ["The Cranberries", "Nirvana", "Metallica", "U2"],
+    "raspunsCorect": "The Cranberries",
+    "categorie": "Rock",
+    "dificultate": "mediu"
+  }
+]
