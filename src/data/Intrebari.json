@@ -1,0 +1,337 @@
+{
+  "categories": [
+    {
+      "id": "gaming",
+      "label": "Gaming",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Ce companie a creat Mario?",
+          "options": ["Sega", "Nintendo", "Atari", "Sony"],
+          "correctAnswer": "Nintendo",
+          "difficulty": "easy"
+        },
+        {
+          "id": 2,
+          "question": "Ce joc are personajul principal numit Master Chief?",
+          "options": ["Call of Duty", "Halo", "Doom", "Gears of War"],
+          "correctAnswer": "Halo",
+          "difficulty": "easy"
+        },
+        {
+          "id": 3,
+          "question": "Care a fost prima consolă PlayStation lansată?",
+          "options": ["PS2", "PS1", "PSP", "PS3"],
+          "correctAnswer": "PS1",
+          "difficulty": "easy"
+        },
+        {
+          "id": 4,
+          "question": "În ce joc construiești și supraviețuiești într-o lume din blocuri?",
+          "options": ["Roblox", "Terraria", "Minecraft", "Fortnite"],
+          "correctAnswer": "Minecraft",
+          "difficulty": "easy"
+        },
+        {
+          "id": 5,
+          "question": "Ce animal este Pikachu?",
+          "options": ["Șoarece", "Iepure", "Pisică", "Veveriță"],
+          "correctAnswer": "Șoarece",
+          "difficulty": "easy"
+        },
+        {
+          "id": 6,
+          "question": "În ce an a fost lansat primul Grand Theft Auto?",
+          "options": ["1995", "1997", "1999", "2001"],
+          "correctAnswer": "1997",
+          "difficulty": "medium"
+        },
+        {
+          "id": 7,
+          "question": "Ce studio a dezvoltat The Witcher 3?",
+          "options": ["Ubisoft", "CD Projekt Red", "Bethesda", "Rockstar"],
+          "correctAnswer": "CD Projekt Red",
+          "difficulty": "medium"
+        },
+        {
+          "id": 8,
+          "question": "Care este numele orașului din GTA: Vice City?",
+          "options": ["Los Santos", "Liberty City", "Vice City", "Las Venturas"],
+          "correctAnswer": "Vice City",
+          "difficulty": "medium"
+        },
+        {
+          "id": 9,
+          "question": "Ce joc battle royale a popularizat expresia 'Winner Winner Chicken Dinner'?",
+          "options": ["Fortnite", "Apex Legends", "PUBG", "Warzone"],
+          "correctAnswer": "PUBG",
+          "difficulty": "medium"
+        },
+        {
+          "id": 10,
+          "question": "Câte Chaos Emeralds există în universul Sonic?",
+          "options": ["5", "6", "7", "8"],
+          "correctAnswer": "7",
+          "difficulty": "medium"
+        },
+        {
+          "id": 11,
+          "question": "Care este numele real al lui Solid Snake din Metal Gear?",
+          "options": ["David", "John", "Jack", "James"],
+          "correctAnswer": "David",
+          "difficulty": "hard"
+        },
+        {
+          "id": 12,
+          "question": "Ce joc RPG din 1997 are personajul Cloud Strife?",
+          "options": ["Final Fantasy VI", "Final Fantasy VII", "Final Fantasy VIII", "Chrono Trigger"],
+          "correctAnswer": "Final Fantasy VII",
+          "difficulty": "hard"
+        },
+        {
+          "id": 13,
+          "question": "Care a fost primul joc video comercial cu sunet?",
+          "options": ["Pong", "Space Invaders", "Asteroids", "Pac-Man"],
+          "correctAnswer": "Space Invaders",
+          "difficulty": "hard"
+        },
+        {
+          "id": 14,
+          "question": "Ce engine folosește jocul Doom din 1993?",
+          "options": ["Unreal Engine", "id Tech 1", "Build Engine", "Quake Engine"],
+          "correctAnswer": "id Tech 1",
+          "difficulty": "hard"
+        },
+        {
+          "id": 15,
+          "question": "În Bloodborne, în ce oraș se petrece acțiunea?",
+          "options": ["Yharnam", "Lordran", "Anor Londo", "Midgar"],
+          "correctAnswer": "Yharnam",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "label": "Muzică",
+      "questions": [
+        {
+          "id": 16,
+          "question": "Cum se numește trupa lui Freddie Mercury?",
+          "options": ["The Beatles", "Queen", "Led Zeppelin", "Rolling Stones"],
+          "correctAnswer": "Queen",
+          "difficulty": "easy"
+        },
+        {
+          "id": 17,
+          "question": "Care artist este cunoscut ca 'King of Pop'?",
+          "options": ["Elvis Presley", "Prince", "Michael Jackson", "David Bowie"],
+          "correctAnswer": "Michael Jackson",
+          "difficulty": "easy"
+        },
+        {
+          "id": 18,
+          "question": "Din ce țară provine trupa ABBA?",
+          "options": ["Norvegia", "Danemarca", "Suedia", "Finlanda"],
+          "correctAnswer": "Suedia",
+          "difficulty": "easy"
+        },
+        {
+          "id": 19,
+          "question": "Care este cel mai vândut album din toate timpurile?",
+          "options": ["Thriller", "Back in Black", "The Dark Side of the Moon", "Hotel California"],
+          "correctAnswer": "Thriller",
+          "difficulty": "easy"
+        },
+        {
+          "id": 20,
+          "question": "Ce instrument cântă în principal Ed Sheeran?",
+          "options": ["Pian", "Chitară", "Vioară", "Bas"],
+          "correctAnswer": "Chitară",
+          "difficulty": "easy"
+        },
+        {
+          "id": 21,
+          "question": "În ce an a fost lansat albumul 'Abbey Road' al trupei The Beatles?",
+          "options": ["1967", "1968", "1969", "1970"],
+          "correctAnswer": "1969",
+          "difficulty": "medium"
+        },
+        {
+          "id": 22,
+          "question": "Care artist a lansat albumul '25' în 2015?",
+          "options": ["Beyoncé", "Adele", "Taylor Swift", "Rihanna"],
+          "correctAnswer": "Adele",
+          "difficulty": "medium"
+        },
+        {
+          "id": 23,
+          "question": "Cum se numește albumul de debut al lui Eminem?",
+          "options": ["The Slim Shady LP", "Infinite", "Marshall Mathers LP", "Encore"],
+          "correctAnswer": "Infinite",
+          "difficulty": "medium"
+        },
+        {
+          "id": 24,
+          "question": "Ce trupă a lansat 'Smells Like Teen Spirit'?",
+          "options": ["Pearl Jam", "Soundgarden", "Nirvana", "Alice in Chains"],
+          "correctAnswer": "Nirvana",
+          "difficulty": "medium"
+        },
+        {
+          "id": 25,
+          "question": "Care este numele real al lui Post Malone?",
+          "options": ["Austin Richard Post", "Adam Noah Post", "Aaron Paul Post", "Alex James Post"],
+          "correctAnswer": "Austin Richard Post",
+          "difficulty": "medium"
+        },
+        {
+          "id": 26,
+          "question": "Ce chitarist a fost cunoscut pentru a cânta cu dinții și a arde chitara pe scenă?",
+          "options": ["Eric Clapton", "Jimmy Page", "Jimi Hendrix", "Carlos Santana"],
+          "correctAnswer": "Jimi Hendrix",
+          "difficulty": "hard"
+        },
+        {
+          "id": 27,
+          "question": "În ce an a murit Kurt Cobain?",
+          "options": ["1993", "1994", "1995", "1996"],
+          "correctAnswer": "1994",
+          "difficulty": "hard"
+        },
+        {
+          "id": 28,
+          "question": "Care label a lansat majoritatea albumelor lui Kendrick Lamar?",
+          "options": ["Def Jam", "Top Dawg Entertainment", "Interscope", "Cash Money"],
+          "correctAnswer": "Top Dawg Entertainment",
+          "difficulty": "hard"
+        },
+        {
+          "id": 29,
+          "question": "Ce trupă a înregistrat albumul 'OK Computer' în 1997?",
+          "options": ["Radiohead", "Coldplay", "Muse", "The Verve"],
+          "correctAnswer": "Radiohead",
+          "difficulty": "hard"
+        },
+        {
+          "id": 30,
+          "question": "Câte Grammy-uri a câștigat Beyoncé până în 2023?",
+          "options": ["28", "32", "35", "40"],
+          "correctAnswer": "32",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "id": "seriale",
+      "label": "Seriale",
+      "questions": [
+        {
+          "id": 31,
+          "question": "În ce serial apare personajul Walter White?",
+          "options": ["Narcos", "Ozark", "Breaking Bad", "Dexter"],
+          "correctAnswer": "Breaking Bad",
+          "difficulty": "easy"
+        },
+        {
+          "id": 32,
+          "question": "Pe ce platformă a fost lansat serialul 'Stranger Things'?",
+          "options": ["HBO", "Netflix", "Amazon Prime", "Disney+"],
+          "correctAnswer": "Netflix",
+          "difficulty": "easy"
+        },
+        {
+          "id": 33,
+          "question": "Câte sezoane are serialul 'Friends'?",
+          "options": ["8", "9", "10", "11"],
+          "correctAnswer": "10",
+          "difficulty": "easy"
+        },
+        {
+          "id": 34,
+          "question": "Cum se numește dragonul lui Daenerys cel mai mare în Game of Thrones?",
+          "options": ["Rhaegal", "Viserion", "Drogon", "Balerion"],
+          "correctAnswer": "Drogon",
+          "difficulty": "easy"
+        },
+        {
+          "id": 35,
+          "question": "În ce oraș se petrece acțiunea serialului 'How I Met Your Mother'?",
+          "options": ["Los Angeles", "Chicago", "New York", "Boston"],
+          "correctAnswer": "New York",
+          "difficulty": "easy"
+        },
+        {
+          "id": 36,
+          "question": "Cine a scris cărțile pe care se bazează Game of Thrones?",
+          "options": ["J.R.R. Tolkien", "George R.R. Martin", "Stephen King", "Neil Gaiman"],
+          "correctAnswer": "George R.R. Martin",
+          "difficulty": "medium"
+        },
+        {
+          "id": 37,
+          "question": "În câte sezoane apare personajul Eleven în Stranger Things?",
+          "options": ["2", "3", "4", "toate"],
+          "correctAnswer": "toate",
+          "difficulty": "medium"
+        },
+        {
+          "id": 38,
+          "question": "Ce serial HBO prezintă lumea roboților conștienți dintr-un parc tematic?",
+          "options": ["Devs", "Altered Carbon", "Westworld", "Black Mirror"],
+          "correctAnswer": "Westworld",
+          "difficulty": "medium"
+        },
+        {
+          "id": 39,
+          "question": "Cine joacă rolul lui Tony Soprano în serialul 'The Sopranos'?",
+          "options": ["Robert De Niro", "James Gandolfini", "Al Pacino", "Joe Pesci"],
+          "correctAnswer": "James Gandolfini",
+          "difficulty": "medium"
+        },
+        {
+          "id": 40,
+          "question": "În ce an a avut premiera serialul 'The Office' (versiunea americană)?",
+          "options": ["2003", "2004", "2005", "2006"],
+          "correctAnswer": "2005",
+          "difficulty": "medium"
+        },
+        {
+          "id": 41,
+          "question": "Care actor joacă rolul lui Tyrion Lannister în Game of Thrones?",
+          "options": ["Kit Harington", "Peter Dinklage", "Nikolaj Coster-Waldau", "Liam Cunningham"],
+          "correctAnswer": "Peter Dinklage",
+          "difficulty": "hard"
+        },
+        {
+          "id": 42,
+          "question": "Pe ce rețea TV a fost difuzat Breaking Bad?",
+          "options": ["HBO", "Showtime", "AMC", "FX"],
+          "correctAnswer": "AMC",
+          "difficulty": "hard"
+        },
+        {
+          "id": 43,
+          "question": "Câte episoade are în total serialul 'Lost'?",
+          "options": ["108", "114", "121", "130"],
+          "correctAnswer": "121",
+          "difficulty": "hard"
+        },
+        {
+          "id": 44,
+          "question": "Care serial coreean a câștigat Emmy pentru Best Drama în 2022?",
+          "options": ["Kingdom", "Squid Game", "Crash Landing on You", "Vincenzo"],
+          "correctAnswer": "Squid Game",
+          "difficulty": "hard"
+        },
+        {
+          "id": 45,
+          "question": "Cine a creat serialul 'Dark' de pe Netflix?",
+          "options": ["Baran bo Odar & Jantje Friese", "David Fincher", "Ryan Murphy", "Vince Gilligan"],
+          "correctAnswer": "Baran bo Odar & Jantje Friese",
+          "difficulty": "hard"
+        }
+      ]
+    }
+  ]
+}
