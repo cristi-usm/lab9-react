@@ -7,8 +7,5 @@ export default {
   theme: {
     extend: {},
   },
-  plugins: [
-     // require('@tailwindcss/postcss'),
-     // required('autoprefixer'),
-  ],
+  plugins: [],
 }

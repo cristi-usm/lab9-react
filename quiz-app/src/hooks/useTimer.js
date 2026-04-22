@@ -4,14 +4,16 @@ export default function useTimer(limit, onExpire) {
   const [time, setTime] = useState(limit);
 
   useEffect(() => {
-    if (limit === 0) return;
-    if (time === 0) {
-      onExpire();
+    if (time <= 0) {
+      if (onExpire) onExpire();
       return;
     }
+
     const timer = setTimeout(() => setTime(time - 1), 1000);
     return () => clearTimeout(timer);
-  }, [time]);
+  }, [time, limit, onExpire]);
 
-  return time;
-}
+  const reset = () => setTime(limit);
+
+  return { time, reset };
+}   
