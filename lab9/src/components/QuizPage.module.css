@@ -1,0 +1,233 @@
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem 3rem;
+    gap: 1.25rem;
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.themeToggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 100;
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.5rem;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.catBadge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.diffBadge {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.streak {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #f59e0b;
+    animation: streakPop 0.3s ease;
+}
+
+.streak span {
+    font-size: 1.2rem;
+}
+
+@keyframes streakPop {
+    0% {
+        transform: scale(0.8);
+    }
+
+    60% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.progressText {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.progressBar {
+    width: 100%;
+    height: 5px;
+    background: var(--surface2);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.questionCard {
+    width: 100%;
+    background: var(--surface1);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    position: relative;
+    box-shadow: 0 0 40px var(--glow);
+}
+
+.qNum {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.questionText {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.65;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.options {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.option {
+    width: 100%;
+    background: var(--surface1);
+    border: 1.5px solid var(--border);
+    border-radius: 0.9rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.option:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-subtle);
+    transform: translateX(4px);
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.option.correct {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+    transform: none;
+}
+
+.option.wrong {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    transform: none;
+}
+
+.option.revealed {
+    opacity: 0.5;
+}
+
+.optionText {
+    flex: 1;
+}
+
+.icon {
+    font-size: 1.1rem;
+    font-weight: 800;
+    min-width: 1.5rem;
+    text-align: center;
+}
+
+.timeoutMsg {
+    color: var(--error);
+    font-weight: 700;
+    font-size: 0.9rem;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
