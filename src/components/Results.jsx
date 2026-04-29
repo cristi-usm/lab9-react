@@ -1,42 +1,50 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { useDispatchContext, useStateContext } from "../context/QuizContext"
 import "./Results.css"
 
 export default function Results() {
-    const { name, questions, category, history } = useStateContext()
+    const { name, questions, history } = useStateContext()
     const dispatch = useDispatchContext()
 
-    const [filter, setFilter] = useState("all")       // all | correct | wrong
-    const [catFilter, setCatFilter] = useState("all") // all | category name
+    const [filter, setFilter] = useState("all")
+    const [catFilter, setCatFilter] = useState("all")
 
-    const correct = questions.filter(q => q.selected_answer === q.correct_answer).length
+    const correct = useMemo(() => {
+        return questions.filter(q => q.selected_answer === q.correct_answer).length
+    }, [questions])
+
     const total = questions.length
     const pct = Math.round((correct / total) * 100)
 
     const byCategory = {}
+
     questions.forEach(q => {
-        const cat = category.value
+        const cat = q.category || "general"
         if (!byCategory[cat]) byCategory[cat] = { correct: 0, total: 0 }
         byCategory[cat].total++
         if (q.selected_answer === q.correct_answer) byCategory[cat].correct++
     })
 
-    const filtered = questions.filter(q => {
-        const matchFilter =
-            filter === "all" ? true :
-            filter === "correct" ? q.selected_answer === q.correct_answer :
-            q.selected_answer !== q.correct_answer
-        return matchFilter
-    })
+    const categories = Object.keys(byCategory)
 
-    function handleReset() {
-        dispatch({ type: "RESET" })
-    }
+    const filtered = useMemo(() => {
+        return questions.filter(q => {
+            const matchFilter =
+                filter === "all" ? true :
+                filter === "correct" ? q.selected_answer === q.correct_answer :
+                q.selected_answer !== q.correct_answer
+
+            const matchCat =
+                catFilter === "all" ? true :
+                (q.category || "general") === catFilter
+
+            return matchFilter && matchCat
+        })
+    }, [questions, filter, catFilter])
 
     return (
         <div className="results-container">
 
-            {/* ── Header ── */}
             <div className="results-header">
                 <p className="results-label">Rezultate</p>
                 <h1 className="results-title">
@@ -44,7 +52,6 @@ export default function Results() {
                 </h1>
             </div>
 
-            {/* ── Score ── */}
             <div className="results-score-block">
                 <div className="results-score-main">
                     <span className="results-score-number">{correct}/{total}</span>
@@ -55,26 +62,26 @@ export default function Results() {
                 </div>
             </div>
 
-            {/* ── Per category ── */}
-            <div className="results-section">
-                <p className="results-section-title">Pe categorii</p>
-                {Object.entries(byCategory).map(([cat, data]) => (
-                    <div className="results-category-row" key={cat}>
-                        <span className="results-category-name">{cat}</span>
-                        <div className="results-category-bar">
-                            <div
-                                className="results-category-bar-fill"
-                                style={{ width: `${Math.round((data.correct / data.total) * 100)}%` }}
-                            />
+            {categories.length > 0 && (
+                <div className="results-section">
+                    <p className="results-section-title">Pe categorii</p>
+                    {categories.map(cat => (
+                        <div className="results-category-row" key={cat}>
+                            <span className="results-category-name">{cat}</span>
+                            <div className="results-category-bar">
+                                <div
+                                    className="results-category-bar-fill"
+                                    style={{ width: `${Math.round((byCategory[cat].correct / byCategory[cat].total) * 100)}%` }}
+                                />
+                            </div>
+                            <span className="results-category-score">
+                                {byCategory[cat].correct}/{byCategory[cat].total} · {Math.round((byCategory[cat].correct / byCategory[cat].total) * 100)}%
+                            </span>
                         </div>
-                        <span className="results-category-score">
-                            {data.correct}/{data.total} · {Math.round((data.correct / data.total) * 100)}%
-                        </span>
-                    </div>
-                ))}
-            </div>
+                    ))}
+                </div>
+            )}
 
-            {/* ── Answer details ── */}
             <div className="results-section">
                 <p className="results-section-title">Detalii răspunsuri</p>
 
@@ -88,12 +95,32 @@ export default function Results() {
                             {f === "all" ? "Toate" : f === "correct" ? "Corecte" : "Greșite"}
                         </button>
                     ))}
+
+                    <div className="results-filters-divider" />
+
+                    <button
+                        className={`results-filter-btn ${catFilter === "all" ? "active" : ""}`}
+                        onClick={() => setCatFilter("all")}
+                    >
+                        Toate categoriile
+                    </button>
+                    {categories.map(cat => (
+                        <button
+                            key={cat}
+                            className={`results-filter-btn ${catFilter === cat ? "active" : ""}`}
+                            onClick={() => setCatFilter(cat)}
+                        >
+                            {cat}
+                        </button>
+                    ))}
                 </div>
 
                 <div className="results-answers">
+                    {filtered.length === 0 && (
+                        <p className="results-empty">Niciun răspuns pentru filtrele selectate.</p>
+                    )}
                     {filtered.map((q, idx) => {
                         const isCorrect = q.selected_answer === q.correct_answer
-                        const expired = q.selected_answer === q.correct_answer && q.selected_answer === null
                         return (
                             <div className={`results-answer-row ${isCorrect ? "correct" : "wrong"}`} key={idx}>
                                 <span className="results-answer-icon">{isCorrect ? "✓" : "✗"}</span>
@@ -110,7 +137,6 @@ export default function Results() {
                 </div>
             </div>
 
-            {/* ── History ── */}
             {history && history.length > 0 && (
                 <div className="results-section">
                     <p className="results-section-title">Istoricul scorurilor</p>
@@ -142,8 +168,7 @@ export default function Results() {
                 </div>
             )}
 
-            {/* ── Reset ── */}
-            <button className="results-reset-btn" onClick={() => handleReset()}>
+            <button className="results-reset-btn" onClick={() => dispatch({ type: "RESET" })}>
                 Încearcă din nou
             </button>
 

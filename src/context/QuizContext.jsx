@@ -2,12 +2,13 @@ import cinema from "../data/cinema.json"
 import geography from "../data/geography.json"
 import science from "../data/science.json"
 import sport from "../data/sport.json"
-import { act, createContext, useContext, useReducer } from "react";
+import { createContext, useContext, useEffect, useReducer } from "react";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 const StateContext = createContext()
 const DispatchContext = createContext()
 
-const initialState = {
+const initialState =  {
     name: { value: null, touched: false },
     category: { value: null, touched: false },
     questionsNumber: { value: null, touched: false, current: null },
@@ -18,16 +19,24 @@ const initialState = {
     questions: []
 }
 
-function questionsHelper (name, length) {
+function shuffle(arr) {
+    return [...arr]
+        .sort(() => Math.random() - 0.5)
+        .map((item, index) => ({ ...item, id: index + 1 }))
+}
+
+function questionsHelper(name, length) {
     switch (name) {
+        case "all":
+            return shuffle([...cinema, ...geography, ...science, ...sport]).slice(0, length)
         case "cinema":
-            return cinema.slice(0, length)
+            return shuffle(cinema).slice(0, length)
         case "geography":
-            return geography.slice(0, length)
+            return shuffle(geography).slice(0, length)
         case "science":
-            return science.slice(0, length)
+            return shuffle(science).slice(0, length)
         case "sport":
-            return sport.slice(0, length)
+            return shuffle(sport).slice(0, length)
         default:
             return null
     }
@@ -144,7 +153,12 @@ function reducer (state, action) {
 }
 
 export default function QuizContextProvider ({children}) {
-    const [state, dispatch] = useReducer(reducer, initialState)
+    const { data, save } = useLocalStorage()
+    const [state, dispatch] = useReducer(reducer, data || initialState)
+
+    useEffect(() => {
+        save(state)
+    }, [state])
 
     return (
         <StateContext value={state}>

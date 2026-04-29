@@ -3,15 +3,18 @@ import Header from './components/Header'
 import View from './components/View'
 import Setup from './components/Setup'
 import QuizContextProvider from './context/QuizContext'
+import ThemeContextProvider from './context/ThemeContext'
 
 function App() {
 
   return (
     <>
-    <Header />
-    <QuizContextProvider>
-      <View />
-    </QuizContextProvider>
+    <ThemeContextProvider>
+      <QuizContextProvider>
+        <Header />
+        <View />
+      </QuizContextProvider>
+    </ThemeContextProvider>
     </>
   )
 }

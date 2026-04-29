@@ -1,6 +1,6 @@
 import { useEffect } from "react"
+import { Option } from "./Option"
 import { useDispatchContext, useStateContext } from "../context/QuizContext"
-import Option from "./Option"
 import "./Quiz.css"
 
 function difficultyHelper (diff) {
@@ -15,7 +15,7 @@ function difficultyHelper (diff) {
 }
 
 export default function Quiz () {
-    const {  streak, time, questions, questionsNumber, category } = useStateContext()
+    const { streak, time, questions, questionsNumber } = useStateContext()
     const dispatch = useDispatchContext()
     const i = questionsNumber.current
     console.log(questions)
@@ -67,7 +67,7 @@ export default function Quiz () {
             </div>
             <div className="quiz-container-question">
                 <div className="quiz-container-info">
-                    <p className="quiz-container-category">{category.value}</p>
+                    <p className="quiz-container-category">{questions[i].category}</p>
                     <div className="quiz-container-info-dff-streak">
                         <p className={difficultyHelper(questions[i].difficulty)}>{questions[i].difficulty}</p>
                         <p className={streak > 1 ? "quiz-container-streak" : "hidden"}>x{streak}</p>

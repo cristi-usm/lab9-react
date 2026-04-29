@@ -109,6 +109,17 @@
   color: #cc0000 !important;
 }
 
+/* Înlocuiești p1 (tag invalid) cu clasa setup-field-label */
+.setup-field-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer; /* click pe label → focus pe input */
+}
+
 /* ── Button ── */
 .setup-container > button {
   width: 100%;

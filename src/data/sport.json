@@ -5,6 +5,7 @@
     "options": ["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"],
     "correct_answer": "Every 4 years",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -13,6 +14,7 @@
     "options": ["9", "10", "11", "12"],
     "correct_answer": "11",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -21,6 +23,7 @@
     "options": ["Asafa Powell", "Justin Gatlin", "Usain Bolt", "Tyson Gay"],
     "correct_answer": "Usain Bolt",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -29,6 +32,7 @@
     "options": ["Germany", "Argentina", "Brazil", "Italy"],
     "correct_answer": "Brazil",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -37,6 +41,7 @@
     "options": ["3", "5", "7", "Depends on the tournament"],
     "correct_answer": "5",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "medium"
   },
   {
@@ -45,6 +50,7 @@
     "options": ["Basketball", "Football", "Cricket", "Tennis"],
     "correct_answer": "Football",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -53,6 +59,7 @@
     "options": ["4 rings – the seasons", "5 rings – the continents", "6 rings – Olympic values", "5 rings – the founders"],
     "correct_answer": "5 rings – the continents",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -61,6 +68,7 @@
     "options": ["LeBron James", "Kobe Bryant", "Michael Jordan", "Magic Johnson"],
     "correct_answer": "Michael Jordan",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "medium"
   },
   {
@@ -69,6 +77,7 @@
     "options": ["Badminton", "Squash", "Table Tennis", "Tennis"],
     "correct_answer": "Tennis",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -77,6 +86,7 @@
     "options": ["3", "6", "7", "9"],
     "correct_answer": "6",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "medium"
   },
   {
@@ -85,6 +95,7 @@
     "options": ["Mercedes", "Ferrari", "Red Bull", "McLaren"],
     "correct_answer": "Ferrari",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "medium"
   },
   {
@@ -93,6 +104,7 @@
     "options": ["20", "22", "14", "18"],
     "correct_answer": "22",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "medium"
   },
   {
@@ -101,6 +113,7 @@
     "options": ["40 km", "42.195 km", "43 km", "41.5 km"],
     "correct_answer": "42.195 km",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "easy"
   },
   {
@@ -109,6 +122,7 @@
     "options": ["1900", "1904", "1908", "1912"],
     "correct_answer": "1904",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "medium"
   },
   {
@@ -117,6 +131,7 @@
     "options": ["Australia", "England", "South Africa", "New Zealand"],
     "correct_answer": "New Zealand",
     "selected_answer": null,
+    "category": "sport",
     "difficulty": "medium"
   }
 ]

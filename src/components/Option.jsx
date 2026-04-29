@@ -1,7 +1,8 @@
+import { memo } from "react"
 import { useDispatchContext } from "../context/QuizContext"
 import "./Option.css"
 
-export default function Option ({option, id, correctAnswer, selectedAnswer}) {
+export const Option = memo(({option, id, correctAnswer, selectedAnswer}) => {
     const dispatch = useDispatchContext()
 
     return (
@@ -17,4 +18,4 @@ export default function Option ({option, id, correctAnswer, selectedAnswer}) {
             })}>{option}</button>
         </div>
     )
-}
+})
