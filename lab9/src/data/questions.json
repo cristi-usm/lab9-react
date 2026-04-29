@@ -1,0 +1,587 @@
+[
+    {
+        "id": 1,
+        "category": "Astronomie",
+        "difficulty": "ușor",
+        "question": "Care este cea mai apropiată stea de Pământ (în afară de Soare)?",
+        "options": [
+            "Sirius",
+            "Proxima Centauri",
+            "Alpha Centauri A",
+            "Betelgeuse"
+        ],
+        "correctAnswer": "Proxima Centauri"
+    },
+    {
+        "id": 2,
+        "category": "Astronomie",
+        "difficulty": "ușor",
+        "question": "Câte planete are sistemul solar?",
+        "options": [
+            "7",
+            "8",
+            "9",
+            "10"
+        ],
+        "correctAnswer": "8"
+    },
+    {
+        "id": 3,
+        "category": "Astronomie",
+        "difficulty": "ușor",
+        "question": "Care planetă este cunoscută drept 'Planeta Roșie'?",
+        "options": [
+            "Venus",
+            "Jupiter",
+            "Marte",
+            "Saturn"
+        ],
+        "correctAnswer": "Marte"
+    },
+    {
+        "id": 4,
+        "category": "Astronomie",
+        "difficulty": "ușor",
+        "question": "Ce este o gaură neagră?",
+        "options": [
+            "O stea care explodează",
+            "O regiune din spațiu cu gravitație atât de puternică încât nici lumina nu poate scăpa",
+            "Un crater lunar",
+            "O neburoasă"
+        ],
+        "correctAnswer": "O regiune din spațiu cu gravitație atât de puternică încât nici lumina nu poate scăpa"
+    },
+    {
+        "id": 5,
+        "category": "Astronomie",
+        "difficulty": "ușor",
+        "question": "Care este satelitul natural al Pământului?",
+        "options": [
+            "Titan",
+            "Europa",
+            "Luna",
+            "Ganymede"
+        ],
+        "correctAnswer": "Luna"
+    },
+    {
+        "id": 6,
+        "category": "Astronomie",
+        "difficulty": "mediu",
+        "question": "Care planetă are cel mai mare număr de luni cunoscute?",
+        "options": [
+            "Jupiter",
+            "Saturn",
+            "Uranus",
+            "Neptun"
+        ],
+        "correctAnswer": "Saturn"
+    },
+    {
+        "id": 7,
+        "category": "Astronomie",
+        "difficulty": "mediu",
+        "question": "Ce fenomen astronomic apare atunci când Luna trece prin umbra Pământului?",
+        "options": [
+            "Eclipsă solară",
+            "Tranzit",
+            "Eclipsă lunară",
+            "Ocultație"
+        ],
+        "correctAnswer": "Eclipsă lunară"
+    },
+    {
+        "id": 8,
+        "category": "Astronomie",
+        "difficulty": "mediu",
+        "question": "Care este durata aproximativă a unui an pe Marte?",
+        "options": [
+            "365 zile",
+            "500 zile",
+            "687 zile",
+            "780 zile"
+        ],
+        "correctAnswer": "687 zile"
+    },
+    {
+        "id": 9,
+        "category": "Astronomie",
+        "difficulty": "mediu",
+        "question": "Ce tip de telescop a folosit Hubble Space Telescope?",
+        "options": [
+            "Refractor",
+            "Reflector Cassegrain",
+            "Radio",
+            "X-ray"
+        ],
+        "correctAnswer": "Reflector Cassegrain"
+    },
+    {
+        "id": 10,
+        "category": "Astronomie",
+        "difficulty": "mediu",
+        "question": "Ce înseamnă termenul 'parsec' în astronomie?",
+        "options": [
+            "O unitate de timp",
+            "O unitate de distanță egală cu ~3,26 ani-lumină",
+            "O unitate de masă stelară",
+            "Un tip de galaxie"
+        ],
+        "correctAnswer": "O unitate de distanță egală cu ~3,26 ani-lumină"
+    },
+    {
+        "id": 11,
+        "category": "Astronomie",
+        "difficulty": "dificil",
+        "question": "Ce este Limita Chandrasekhar?",
+        "options": [
+            "Distanța maximă la care o planetă poate orbita o stea",
+            "Masa maximă a unui astru înainte de a deveni neutron star",
+            "Masa limită (~1,44 M☉) pentru piticele albe",
+            "Viteza minimă de escape a unui corp ceresc"
+        ],
+        "correctAnswer": "Masa limită (~1,44 M☉) pentru piticele albe"
+    },
+    {
+        "id": 12,
+        "category": "Astronomie",
+        "difficulty": "dificil",
+        "question": "Care este termenul pentru amplificarea luminii unei stele îndepărtate de câmpul gravitațional al unui obiect masiv?",
+        "options": [
+            "Aberație cromată",
+            "Microlensing gravitațional",
+            "Paralaxă stelară",
+            "Efect Doppler"
+        ],
+        "correctAnswer": "Microlensing gravitațional"
+    },
+    {
+        "id": 13,
+        "category": "Astronomie",
+        "difficulty": "dificil",
+        "question": "Ce sunt pulsarii?",
+        "options": [
+            "Galaxii active",
+            "Stele neutronice care emit radiații periodice",
+            "Planete extrasolare",
+            "Cuasare tinere"
+        ],
+        "correctAnswer": "Stele neutronice care emit radiații periodice"
+    },
+    {
+        "id": 14,
+        "category": "Astronomie",
+        "difficulty": "dificil",
+        "question": "Care misiune spațială a capturat prima imagine directă confirmată a unui exoplanet?",
+        "options": [
+            "Voyager 1",
+            "Gemini Planet Imager (2M1207b)",
+            "Kepler",
+            "TESS"
+        ],
+        "correctAnswer": "Gemini Planet Imager (2M1207b)"
+    },
+    {
+        "id": 15,
+        "category": "Astronomie",
+        "difficulty": "dificil",
+        "question": "Ce descrie 'Nucleosinteza Big Bang'?",
+        "options": [
+            "Formarea elementelor în stele masive",
+            "Producerea elementelor ușoare (H, He, Li) în primele minute după Big Bang",
+            "Fuziunea nucleară în naine albe",
+            "Fisiunea în stele neutronice"
+        ],
+        "correctAnswer": "Producerea elementelor ușoare (H, He, Li) în primele minute după Big Bang"
+    },
+    {
+        "id": 16,
+        "category": "Tehnologie",
+        "difficulty": "ușor",
+        "question": "Ce înseamnă acronimul 'CPU'?",
+        "options": [
+            "Central Processing Unit",
+            "Computer Power Unit",
+            "Central Program Utility",
+            "Core Processing Unit"
+        ],
+        "correctAnswer": "Central Processing Unit"
+    },
+    {
+        "id": 17,
+        "category": "Tehnologie",
+        "difficulty": "ușor",
+        "question": "Ce limbaj de programare a creat Guido van Rossum?",
+        "options": [
+            "Java",
+            "C++",
+            "Python",
+            "Ruby"
+        ],
+        "correctAnswer": "Python"
+    },
+    {
+        "id": 18,
+        "category": "Tehnologie",
+        "difficulty": "ușor",
+        "question": "Ce înseamnă 'HTML'?",
+        "options": [
+            "HyperText Markup Language",
+            "High Tech Modern Language",
+            "HyperText Management Layer",
+            "Home Tool Markup Language"
+        ],
+        "correctAnswer": "HyperText Markup Language"
+    },
+    {
+        "id": 19,
+        "category": "Tehnologie",
+        "difficulty": "ușor",
+        "question": "Care companie a creat sistemul de operare Android?",
+        "options": [
+            "Apple",
+            "Microsoft",
+            "Google",
+            "Samsung"
+        ],
+        "correctAnswer": "Google"
+    },
+    {
+        "id": 20,
+        "category": "Tehnologie",
+        "difficulty": "ușor",
+        "question": "Ce este un algoritm?",
+        "options": [
+            "Un tip de computer",
+            "O secvență de instrucțiuni pentru rezolvarea unei probleme",
+            "Un limbaj de programare",
+            "Un fișier executabil"
+        ],
+        "correctAnswer": "O secvență de instrucțiuni pentru rezolvarea unei probleme"
+    },
+    {
+        "id": 21,
+        "category": "Tehnologie",
+        "difficulty": "mediu",
+        "question": "Ce protocol stă la baza comunicării pe Internet?",
+        "options": [
+            "FTP",
+            "HTTP",
+            "TCP/IP",
+            "SMTP"
+        ],
+        "correctAnswer": "TCP/IP"
+    },
+    {
+        "id": 22,
+        "category": "Tehnologie",
+        "difficulty": "mediu",
+        "question": "Ce înseamnă 'REST' în contextul API-urilor web?",
+        "options": [
+            "Remote Execution Standard Technology",
+            "Representational State Transfer",
+            "Request-Response Standard Template",
+            "Rapid Exchange of Structured Text"
+        ],
+        "correctAnswer": "Representational State Transfer"
+    },
+    {
+        "id": 23,
+        "category": "Tehnologie",
+        "difficulty": "mediu",
+        "question": "Ce structură de date funcționează după principiul LIFO?",
+        "options": [
+            "Coadă (Queue)",
+            "Arbore binar",
+            "Stivă (Stack)",
+            "Tabelă hash"
+        ],
+        "correctAnswer": "Stivă (Stack)"
+    },
+    {
+        "id": 24,
+        "category": "Tehnologie",
+        "difficulty": "mediu",
+        "question": "Ce tip de bază de date folosește colecții de documente JSON-like?",
+        "options": [
+            "MySQL",
+            "PostgreSQL",
+            "MongoDB",
+            "SQLite"
+        ],
+        "correctAnswer": "MongoDB"
+    },
+    {
+        "id": 25,
+        "category": "Tehnologie",
+        "difficulty": "mediu",
+        "question": "Care este complexitatea temporală a algoritmului QuickSort în cazul mediu?",
+        "options": [
+            "O(n)",
+            "O(n log n)",
+            "O(n²)",
+            "O(log n)"
+        ],
+        "correctAnswer": "O(n log n)"
+    },
+    {
+        "id": 26,
+        "category": "Tehnologie",
+        "difficulty": "dificil",
+        "question": "Ce este 'Teorema CAP' în sistemele distribuite?",
+        "options": [
+            "Un sistem poate garanta simultan: Consistență, Disponibilitate și Toleranță la partiționare",
+            "Un sistem poate garanta cel mult 2 din cele 3: Consistență, Disponibilitate, Toleranță la partiționare",
+            "Un principiu de securitate criptografică",
+            "Un model de calcul paralel"
+        ],
+        "correctAnswer": "Un sistem poate garanta cel mult 2 din cele 3: Consistență, Disponibilitate, Toleranță la partiționare"
+    },
+    {
+        "id": 27,
+        "category": "Tehnologie",
+        "difficulty": "dificil",
+        "question": "Ce este 'memoization' în programare?",
+        "options": [
+            "Alocarea dinamică a memoriei",
+            "Tehnica de caching a rezultatelor funcțiilor pure pentru a evita recalcularea",
+            "Un pattern de design pentru gestionarea stării",
+            "Optimizarea codului la nivel de compilator"
+        ],
+        "correctAnswer": "Tehnica de caching a rezultatelor funcțiilor pure pentru a evita recalcularea"
+    },
+    {
+        "id": 28,
+        "category": "Tehnologie",
+        "difficulty": "dificil",
+        "question": "Ce descrie 'Principiul SOLID' în ingineria software?",
+        "options": [
+            "Un set de 5 principii de design orientat-obiect pentru cod mentenabil",
+            "Un protocol de comunicare între microservicii",
+            "O metodologie Agile de dezvoltare",
+            "Un framework de testare automată"
+        ],
+        "correctAnswer": "Un set de 5 principii de design orientat-obiect pentru cod mentenabil"
+    },
+    {
+        "id": 29,
+        "category": "Tehnologie",
+        "difficulty": "dificil",
+        "question": "Ce este 'Event Sourcing' ca pattern arhitectural?",
+        "options": [
+            "Logging simplu al erorilor",
+            "Stocarea stării aplicației ca secvență de evenimente imutabile",
+            "Un pattern de notificare în timp real",
+            "Arhitectura bazată pe microservicii"
+        ],
+        "correctAnswer": "Stocarea stării aplicației ca secvență de evenimente imutabile"
+    },
+    {
+        "id": 30,
+        "category": "Tehnologie",
+        "difficulty": "dificil",
+        "question": "În contextul criptografiei, ce este un 'zero-knowledge proof'?",
+        "options": [
+            "O metodă de criptare simetrică",
+            "O dovadă prin care o parte demonstrează că cunoaște o valoare fără a o dezvălui",
+            "Un protocol de schimb de chei Diffie-Hellman",
+            "Un sistem de autentificare biometrică"
+        ],
+        "correctAnswer": "O dovadă prin care o parte demonstrează că cunoaște o valoare fără a o dezvălui"
+    },
+    {
+        "id": 31,
+        "category": "Biologie",
+        "difficulty": "ușor",
+        "question": "Care este unitatea de bază a vieții?",
+        "options": [
+            "Atomul",
+            "Molecula",
+            "Celula",
+            "Organul"
+        ],
+        "correctAnswer": "Celula"
+    },
+    {
+        "id": 32,
+        "category": "Biologie",
+        "difficulty": "ușor",
+        "question": "Ce moleculă transportă informația genetică?",
+        "options": [
+            "ATP",
+            "ARN",
+            "ADN",
+            "Proteina"
+        ],
+        "correctAnswer": "ADN"
+    },
+    {
+        "id": 33,
+        "category": "Biologie",
+        "difficulty": "ușor",
+        "question": "Procesul prin care plantele produc hrană folosind lumina solară se numește:",
+        "options": [
+            "Respirație celulară",
+            "Fotosinteză",
+            "Fermentație",
+            "Osmoză"
+        ],
+        "correctAnswer": "Fotosinteză"
+    },
+    {
+        "id": 34,
+        "category": "Biologie",
+        "difficulty": "ușor",
+        "question": "Câți cromozomi are celula umană normală?",
+        "options": [
+            "23",
+            "44",
+            "46",
+            "48"
+        ],
+        "correctAnswer": "46"
+    },
+    {
+        "id": 35,
+        "category": "Biologie",
+        "difficulty": "ușor",
+        "question": "Ce organ produce insulina în corpul uman?",
+        "options": [
+            "Ficatul",
+            "Rinichiul",
+            "Pancreasul",
+            "Splina"
+        ],
+        "correctAnswer": "Pancreasul"
+    },
+    {
+        "id": 36,
+        "category": "Biologie",
+        "difficulty": "mediu",
+        "question": "Ce tip de legătură chimică menține perechile de baze azotate în ADN?",
+        "options": [
+            "Legătură covalentă",
+            "Legătură ionică",
+            "Legătură de hidrogen",
+            "Legătură Van der Waals"
+        ],
+        "correctAnswer": "Legătură de hidrogen"
+    },
+    {
+        "id": 37,
+        "category": "Biologie",
+        "difficulty": "mediu",
+        "question": "Care este rolul mitocondriei în celulă?",
+        "options": [
+            "Sinteza proteinelor",
+            "Producerea energiei (ATP) prin respirație aerobă",
+            "Stocarea informației genetice",
+            "Digestia intracelulară"
+        ],
+        "correctAnswer": "Producerea energiei (ATP) prin respirație aerobă"
+    },
+    {
+        "id": 38,
+        "category": "Biologie",
+        "difficulty": "mediu",
+        "question": "Ce este mutualismul în ecologie?",
+        "options": [
+            "O relație în care un organism dăunează altuia",
+            "O relație în care ambele specii beneficiază",
+            "O relație neutră între specii",
+            "Competiția pentru resurse"
+        ],
+        "correctAnswer": "O relație în care ambele specii beneficiază"
+    },
+    {
+        "id": 39,
+        "category": "Biologie",
+        "difficulty": "mediu",
+        "question": "Cum se numește procesul de duplicare a ADN-ului?",
+        "options": [
+            "Transcripție",
+            "Translație",
+            "Replicare",
+            "Recombinare"
+        ],
+        "correctAnswer": "Replicare"
+    },
+    {
+        "id": 40,
+        "category": "Biologie",
+        "difficulty": "mediu",
+        "question": "Care este funcția principală a ribozomilor?",
+        "options": [
+            "Producerea ATP",
+            "Sinteza proteinelor",
+            "Digestia organelelor uzate",
+            "Reglarea osmozei"
+        ],
+        "correctAnswer": "Sinteza proteinelor"
+    },
+    {
+        "id": 41,
+        "category": "Biologie",
+        "difficulty": "dificil",
+        "question": "Ce descrie 'Teoria endosimbiotică' a lui Lynn Margulis?",
+        "options": [
+            "Evoluția prin selecție naturală",
+            "Originea mitocondriilor și cloroplastelor prin endosimbioză bacteriană",
+            "Formarea primelor celule eucariote prin chimiosinteză",
+            "Transferul orizontal de gene între bacterii"
+        ],
+        "correctAnswer": "Originea mitocondriilor și cloroplastelor prin endosimbioză bacteriană"
+    },
+    {
+        "id": 42,
+        "category": "Biologie",
+        "difficulty": "dificil",
+        "question": "Ce este epigenetica?",
+        "options": [
+            "Studiul mutațiilor genetice",
+            "Modificarea expresiei genice fără alterarea secvenței ADN",
+            "Clonarea organismelor",
+            "Terapia genică"
+        ],
+        "correctAnswer": "Modificarea expresiei genice fără alterarea secvenței ADN"
+    },
+    {
+        "id": 43,
+        "category": "Biologie",
+        "difficulty": "dificil",
+        "question": "Ce este 'Efectul Allee' în biologia populațiilor?",
+        "options": [
+            "Creșterea exponențială a populației",
+            "Corelarea pozitivă dintre dimensiunea populației și fitness-ul individual la densități mici",
+            "Competiția intraspecifică la densități mari",
+            "Migrația sezonieră a speciilor"
+        ],
+        "correctAnswer": "Corelarea pozitivă dintre dimensiunea populației și fitness-ul individual la densități mici"
+    },
+    {
+        "id": 44,
+        "category": "Biologie",
+        "difficulty": "dificil",
+        "question": "Ce mecanism molecular stă la baza editării genomice CRISPR-Cas9?",
+        "options": [
+            "ARN interferent silențios",
+            "Nucleaza Cas9 ghidată de ARN tăie ADN-ul dublu-catenar la secvențe specifice",
+            "Inserția virală de ADN",
+            "Recombinare omologă spontană"
+        ],
+        "correctAnswer": "Nucleaza Cas9 ghidată de ARN tăie ADN-ul dublu-catenar la secvențe specifice"
+    },
+    {
+        "id": 45,
+        "category": "Biologie",
+        "difficulty": "dificil",
+        "question": "Ce este 'quorum sensing' la bacterii?",
+        "options": [
+            "Rezistența la antibiotice",
+            "Comunicarea intercelulară prin molecule semnal pentru coordonarea comportamentului la nivel de populație",
+            "Formarea sporilor în condiții adverse",
+            "Transferul plasmidic conjugativ"
+        ],
+        "correctAnswer": "Comunicarea intercelulară prin molecule semnal pentru coordonarea comportamentului la nivel de populație"
+    }
+]

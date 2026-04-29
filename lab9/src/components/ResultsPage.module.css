@@ -1,0 +1,394 @@
+.page {
+    min-height: 100vh;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.themeToggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 100;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+}
+
+.scoreRing {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scoreInner {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scorePct {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.scoreLabel {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.grade {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.username {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.statsRow {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.statBox {
+    flex: 1;
+    background: var(--surface1);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.statVal {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.statLbl {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sectionTitle {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.catStats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.catStat {
+    background: var(--surface1);
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.catStatHeader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.catScore {
+    color: var(--text-muted);
+}
+
+.catBar {
+    height: 5px;
+    background: var(--surface2);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.catBarFill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.8s ease;
+}
+
+.catPct {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+    align-self: flex-end;
+}
+
+.filters {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.tabs {
+    display: flex;
+    background: var(--surface2);
+    border-radius: 0.6rem;
+    padding: 0.2rem;
+    gap: 0.15rem;
+}
+
+.tab {
+    background: none;
+    border: none;
+    border-radius: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tabActive {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.catFilter {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.83rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+.answerList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.answerCard {
+    background: var(--surface1);
+    border: 1.5px solid var(--border);
+    border-radius: 0.9rem;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.cardCorrect {
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.cardWrong {
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cardIcon {
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.cardCorrect .cardIcon {
+    color: #22c55e;
+}
+
+.cardWrong .cardIcon {
+    color: #ef4444;
+}
+
+.cardCat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.35rem;
+}
+
+.cardDiff {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.cardQuestion {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.cardAnswers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+}
+
+.cardGiven {
+    color: #ef4444;
+}
+
+.cardGiven span {
+    color: var(--text-muted);
+    margin-right: 0.3rem;
+}
+
+.cardCorrectAns {
+    color: #22c55e;
+}
+
+.cardCorrectAns span {
+    color: var(--text-muted);
+    margin-right: 0.3rem;
+}
+
+.empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+}
+
+.tableWrap {
+    overflow-x: auto;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: var(--surface1);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.table th {
+    background: var(--surface2);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.myRow td {
+    background: var(--accent-subtle);
+    color: var(--text-primary) !important;
+}
+
+.rank {
+    font-size: 1rem;
+}
+
+.nameCell {
+    font-weight: 700;
+    color: var(--text-primary) !important;
+}
+
+.smallBadge {
+    background: var(--surface2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.35rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.resetBtn {
+    background: var(--surface1);
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    border-radius: 0.9rem;
+    padding: 0.9rem 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.resetBtn:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+    transform: translateY(-2px);
+}

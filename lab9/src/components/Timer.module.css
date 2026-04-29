@@ -1,0 +1,33 @@
+.timer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+}
+
+.warning {
+    color: #f59e0b;
+}
+
+.danger {
+    color: var(--error);
+    animation: pulse 0.5s ease infinite alternate;
+}
+
+.number {
+    position: absolute;
+    font-size: 0.9rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.6;
+    }
+}
