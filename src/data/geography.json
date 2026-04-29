@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "question": "Which is the largest continent on Earth?",
+    "options": ["Africa", "Asia", "North America", "Europe"],
+    "correct_answer": "Asia",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 2,
+    "question": "Which is the longest river in the world?",
+    "options": ["Amazon", "Nile", "Yangtze", "Mississippi"],
+    "correct_answer": "Nile",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 3,
+    "question": "What is the capital of Australia?",
+    "options": ["Sydney", "Melbourne", "Canberra", "Brisbane"],
+    "correct_answer": "Canberra",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 4,
+    "question": "On which continent is the Sahara, the world's largest hot desert?",
+    "options": ["Asia", "South America", "Africa", "Australia"],
+    "correct_answer": "Africa",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 5,
+    "question": "Which is the smallest country in the world by area?",
+    "options": ["Monaco", "San Marino", "Vatican City", "Liechtenstein"],
+    "correct_answer": "Vatican City",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 6,
+    "question": "Which is the highest mountain in the world?",
+    "options": ["K2", "Kangchenjunga", "Everest", "Lhotse"],
+    "correct_answer": "Everest",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 7,
+    "question": "How many countries does the African continent have?",
+    "options": ["48", "52", "54", "57"],
+    "correct_answer": "54",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "medium"
+  },
+  {
+    "id": 8,
+    "question": "Which is the deepest lake in the world?",
+    "options": ["Lake Superior", "Lake Baikal", "Caspian Sea", "Lake Tanganyika"],
+    "correct_answer": "Lake Baikal",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "medium"
+  },
+  {
+    "id": 9,
+    "question": "How many countries does the Danube river flow through?",
+    "options": ["8", "10", "12", "14"],
+    "correct_answer": "10",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "hard"
+  },
+  {
+    "id": 10,
+    "question": "What is the capital of New Zealand?",
+    "options": ["Auckland", "Christchurch", "Wellington", "Hamilton"],
+    "correct_answer": "Wellington",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 11,
+    "question": "Which is the largest ocean on Earth?",
+    "options": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+    "correct_answer": "Pacific Ocean",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 12,
+    "question": "Which country has the longest coastline in the world?",
+    "options": ["Norway", "Canada", "Russia", "Indonesia"],
+    "correct_answer": "Canada",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "medium"
+  },
+  {
+    "id": 13,
+    "question": "Which river forms the border between the USA and Mexico?",
+    "options": ["Colorado", "Rio Grande", "Missouri", "Arkansas"],
+    "correct_answer": "Rio Grande",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 14,
+    "question": "In which country is Machu Picchu located?",
+    "options": ["Bolivia", "Colombia", "Peru", "Ecuador"],
+    "correct_answer": "Peru",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "easy"
+  },
+  {
+    "id": 15,
+    "question": "Which is the most populous city in the world?",
+    "options": ["Mumbai", "Shanghai", "Tokyo", "Delhi"],
+    "correct_answer": "Tokyo",
+    "selected_answer": null,
+    "category": "geography",
+    "difficulty": "medium"
+  }
+]

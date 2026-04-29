@@ -1,0 +1,12 @@
+/* View.css */
+
+.view-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6rem;
+  width: 100%;
+  min-height: calc(100vh - var(--header-h));
+  background-color: var(--bg);
+  transition: background-color var(--transition);
+}

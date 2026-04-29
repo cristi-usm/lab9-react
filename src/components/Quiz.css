@@ -1,0 +1,185 @@
+/* Quiz.css */
+
+.quiz-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 860px;
+  padding: 3rem 2rem;
+  align-self: flex-start;
+}
+
+/* ── Progress bar ── */
+.quiz-container::before {
+  content: '';
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  height: 2px;
+  width: var(--progress, 0%);
+  background-color: var(--text-primary);
+  transition: width 0.5s ease;
+  z-index: 200;
+}
+
+/* ── Top bar ── */
+.quiz-container-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.quiz-container-details p {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.quiz-container-details p:last-child {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--text-primary);
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Question block ── */
+.quiz-container-question {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: center;
+}
+
+.quiz-container-question p.quiz-question-text {
+  align-self: center;
+}
+
+.quiz-container-category {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem 0.85rem;
+}
+
+p.quiz-question-text {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  color: var(--text-primary);
+  max-width: 680px;
+}
+
+/* ── Options grid ── */
+.quiz-container-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.quiz-container-options .question-container:nth-child(1) { animation-delay: 0.06s; }
+.quiz-container-options .question-container:nth-child(2) { animation-delay: 0.12s; }
+.quiz-container-options .question-container:nth-child(3) { animation-delay: 0.18s; }
+.quiz-container-options .question-container:nth-child(4) { animation-delay: 0.24s; }
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.quiz-container-details  { animation: fadeUp 0.35s ease both 0s; }
+.quiz-container-question { animation: fadeUp 0.35s ease both 0.07s; }
+.quiz-container-options  { animation: fadeUp 0.35s ease both 0.12s; }
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .quiz-container-options {
+    grid-template-columns: 1fr;
+  }
+  p.quiz-question-text {
+    font-size: 1.2rem;
+  }
+}
+
+/* ── Difficulty badges ── */
+.quiz-container-difficulty-easy,
+.quiz-container-difficulty-medium,
+.quiz-container-difficulty-hard {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.2rem 0.85rem;
+  display: inline-block;
+}
+
+.quiz-container-difficulty-easy {
+  color: #1a7a1a;
+  border: 1.5px solid #1a7a1a;
+  background-color: color-mix(in srgb, #1a7a1a 8%, var(--bg));
+}
+
+.quiz-container-difficulty-medium {
+  color: #b06000;
+  border: 1.5px solid #b06000;
+  background-color: color-mix(in srgb, #b06000 8%, var(--bg));
+}
+
+.quiz-container-difficulty-hard {
+  color: #cc0000;
+  border: 1.5px solid #cc0000;
+  background-color: color-mix(in srgb, #cc0000 8%, var(--bg));
+}
+
+/* ── Streak ── */
+.quiz-container-streak {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b06000;
+}
+
+.quiz-container-streak::before {
+  content: '🔥 Streak activ! ';
+}
+
+/* ── Info row: category stanga, difficulty+streak dreapta ── */
+.quiz-container-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.quiz-container-info-dff-streak {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

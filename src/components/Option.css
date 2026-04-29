@@ -1,0 +1,61 @@
+.question-container {
+  width: 100%;
+  animation: fadeUp 0.3s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.question-container button {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 400;
+  text-align: left;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    transform 0.15s ease;
+}
+
+.question-container button:not(:disabled):hover {
+  border-color: var(--text-primary);
+  background-color: var(--surface);
+}
+
+.question-container button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* ── Answer states — specificitate în loc de !important ── */
+.question-container button.question-correct {
+  border-color: #1a7a1a;
+  background-color: color-mix(in srgb, #1a7a1a 8%, var(--bg));
+  color: #1a7a1a;
+}
+
+.question-container button.question-wrong {
+  border-color: #cc0000;
+  background-color: color-mix(in srgb, #cc0000 8%, var(--bg));
+  color: #cc0000;
+}
+
+.question-container button.question-disabled {
+  border-color: var(--border);
+  color: var(--text-muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* disabled nativ — fallback */
+.question-container button:disabled {
+  cursor: default;
+}

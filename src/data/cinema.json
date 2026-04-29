@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "question": "Who directed the film 'Inception' (2010)?",
+    "options": ["Steven Spielberg", "Christopher Nolan", "James Cameron", "Ridley Scott"],
+    "correct_answer": "Christopher Nolan",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 2,
+    "question": "Which film won the very first Oscar for Best Picture in 1928?",
+    "options": ["The Jazz Singer", "Wings", "Sunrise", "Ben-Hur"],
+    "correct_answer": "Wings",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "medium"
+  },
+  {
+    "id": 3,
+    "question": "Who played Jack Dawson in 'Titanic' (1997)?",
+    "options": ["Brad Pitt", "Tom Hanks", "Leonardo DiCaprio", "Johnny Depp"],
+    "correct_answer": "Leonardo DiCaprio",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 4,
+    "question": "Which is the longest film in the Lord of the Rings extended editions?",
+    "options": ["The Fellowship of the Ring", "The Two Towers", "The Return of the King", "They are all the same length"],
+    "correct_answer": "The Return of the King",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "medium"
+  },
+  {
+    "id": 5,
+    "question": "In what year was the first Star Wars film released?",
+    "options": ["1975", "1977", "1979", "1980"],
+    "correct_answer": "1977",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 6,
+    "question": "Who directed 'Schindler's List'?",
+    "options": ["Martin Scorsese", "Francis Ford Coppola", "Steven Spielberg", "Oliver Stone"],
+    "correct_answer": "Steven Spielberg",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 7,
+    "question": "Which films share the record for the most Oscars won (11 each)?",
+    "options": ["Titanic", "Ben-Hur", "The Return of the King", "All three"],
+    "correct_answer": "All three",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "medium"
+  },
+  {
+    "id": 8,
+    "question": "Who played Tony Stark / Iron Man in the Marvel universe?",
+    "options": ["Chris Evans", "Robert Downey Jr.", "Chris Hemsworth", "Mark Ruffalo"],
+    "correct_answer": "Robert Downey Jr.",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 9,
+    "question": "Which film won the first-ever Oscar for Best Animated Feature in 2002?",
+    "options": ["Monsters, Inc.", "Finding Nemo", "Shrek", "Spirited Away"],
+    "correct_answer": "Shrek",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "medium"
+  },
+  {
+    "id": 10,
+    "question": "In which country was 'Parasite', the 2020 Best Picture winner, produced?",
+    "options": ["Japan", "China", "South Korea", "Taiwan"],
+    "correct_answer": "South Korea",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 11,
+    "question": "Who directed 'Pulp Fiction' (1994)?",
+    "options": ["Joel Coen", "Quentin Tarantino", "Guy Ritchie", "David Fincher"],
+    "correct_answer": "Quentin Tarantino",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 12,
+    "question": "Which actress played Hermione Granger in the Harry Potter series?",
+    "options": ["Keira Knightley", "Natalie Portman", "Emma Watson", "Emma Stone"],
+    "correct_answer": "Emma Watson",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  },
+  {
+    "id": 13,
+    "question": "Which Stanley Kubrick film is based on a novel by Arthur C. Clarke?",
+    "options": ["A Clockwork Orange", "2001: A Space Odyssey", "The Shining", "Eyes Wide Shut"],
+    "correct_answer": "2001: A Space Odyssey",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "medium"
+  },
+  {
+    "id": 14,
+    "question": "Who usually composes the soundtrack for Tim Burton's films?",
+    "options": ["Hans Zimmer", "John Williams", "Danny Elfman", "Ennio Morricone"],
+    "correct_answer": "Danny Elfman",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "medium"
+  },
+  {
+    "id": 15,
+    "question": "In what year was Christopher Nolan's 'The Dark Knight' released?",
+    "options": ["2005", "2006", "2008", "2010"],
+    "correct_answer": "2008",
+    "selected_answer": null,
+    "category": "cinema",
+    "difficulty": "easy"
+  }
+]
